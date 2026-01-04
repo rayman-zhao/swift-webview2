@@ -1,0 +1,15 @@
+{
+  "swift-winrt": "0.6.0",
+  "package": {
+    "id": "Microsoft.Web.WebView2", "version": "1.0.3485.44"
+  },
+  "project": "WebView2Core",
+  "dependencies": [
+  	{ "id": "Microsoft.Windows.SDK.Contracts", "version": "10.0.18362.2007" }
+  ],
+  "include": [
+    "Microsoft.Web.WebView2.Core"
+  ],
+  "exclude": [
+  ]
+}
