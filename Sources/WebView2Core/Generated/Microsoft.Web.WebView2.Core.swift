@@ -1361,7 +1361,7 @@ extension __IMPL_Microsoft_Web_WebView2_Core {
         }
     }
 
-    fileprivate class ICoreWebView2DispatchAdapterImpl: ICoreWebView2DispatchAdapter, WinRTAbiImpl {
+    fileprivate class ICoreWebView2DispatchAdapterImpl: ICoreWebView2DispatchAdapter, WinRTAbiImpl, @unchecked Sendable {
         fileprivate typealias Bridge = ICoreWebView2DispatchAdapterBridge
         fileprivate let _default: Bridge.SwiftABI
         fileprivate var thisPtr: WindowsFoundation.IInspectable { _default }
@@ -1394,7 +1394,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x7888A42D, Data2: 0x18F3, Data3: 0x5966, Data4: ( 0x80,0xCB,0x8C,0xC2,0x53,0x51,0xBD,0x0A ) // 7888A42D-18F3-5966-80CB-8CC25351BD0A
     ) 
 
-    public class ICoreWebView2DispatchAdapter: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DispatchAdapter: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DispatchAdapter }
 
         open func WrapNamedObject(_ name: String, _ adapter: WebView2Core.AnyICoreWebView2DispatchAdapter?) throws -> Any? {
@@ -1441,7 +1441,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
     }
 
-    internal static var ICoreWebView2DispatchAdapterVTable: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DispatchAdapterVtbl = .init(
+    internal static nonisolated(unsafe) var ICoreWebView2DispatchAdapterVTable: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DispatchAdapterVtbl = .init(
         QueryInterface: { ICoreWebView2DispatchAdapterWrapper.queryInterface($0, $1, $2) },
         AddRef: { ICoreWebView2DispatchAdapterWrapper.addRef($0) },
         Release: { ICoreWebView2DispatchAdapterWrapper.release($0) },
@@ -1525,7 +1525,7 @@ public class ICoreWebView2DispatchAdapterMaker: MakeFromAbi {
 }
 // MARK: - CoreWebView2
 
-public final class CoreWebView2 : WinRTClass {
+public final class CoreWebView2 : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -2290,7 +2290,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2850F27C, Data2: 0x0C9D, Data3: 0x5CDC, Data4: ( 0xB3,0x56,0x18,0xF5,0xB9,0x7D,0x9F,0xCF ) // 2850F27C-0C9D-5CDC-B356-18F5B97D9FCF
     ) 
 
-    public class ICoreWebView2PrivatePartial: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PrivatePartial: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrivatePartial }
 
     }
@@ -2299,7 +2299,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA7B20434, Data2: 0x970F, Data3: 0x54B1, Data4: ( 0xAA,0x63,0x3C,0x42,0x67,0x1F,0xA9,0xAB ) // A7B20434-970F-54B1-AA63-3C42671FA9AB
     ) 
 
-    public class ICoreWebView2_10: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_10: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__10 }
 
         public func add_BasicAuthenticationRequested(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2BasicAuthenticationRequestedEventArgs?>?) throws -> EventRegistrationToken {
@@ -2324,7 +2324,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC00ACBB1, Data2: 0xAE32, Data3: 0x501F, Data4: ( 0xAD,0x19,0x9D,0x0A,0xC3,0x2D,0x61,0x42 ) // C00ACBB1-AE32-501F-AD19-9D0AC32D6142
     ) 
 
-    public class ICoreWebView2_11: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_11: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__11 }
 
         public func add_ContextMenuRequested(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2ContextMenuRequestedEventArgs?>?) throws -> EventRegistrationToken {
@@ -2361,15 +2361,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDBBBE9A1, Data2: 0x18D3, Data3: 0x5F67, Data4: ( 0xB3,0x62,0x0F,0x4A,0xE9,0x37,0xD7,0x54 ) // DBBBE9A1-18D3-5F67-B362-0F4AE937D754
     ) 
 
-    public class ICoreWebView2_12: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_12: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__12 }
 
         public func get_StatusBarText() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__12.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_StatusBarText(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -2395,7 +2397,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x314B5846, Data2: 0xDBC7, Data3: 0x5DE4, Data4: ( 0xA7,0x92,0x64,0x7E,0xA0,0xF3,0x29,0x6A ) // 314B5846-DBC7-5DE4-A792-647EA0F3296A
     ) 
 
-    public class ICoreWebView2_13: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_13: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__13 }
 
         public func get_Profile() throws -> WebView2Core.CoreWebView2Profile? {
@@ -2413,7 +2415,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA7647B24, Data2: 0x3B1E, Data3: 0x50A9, Data4: ( 0xBE,0x24,0x6E,0x8A,0xC6,0x3F,0xE4,0x91 ) // A7647B24-3B1E-50A9-BE24-6E8AC63FE491
     ) 
 
-    public class ICoreWebView2_14: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_14: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__14 }
 
         public func add_ServerCertificateErrorDetected(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2ServerCertificateErrorDetectedEventArgs?>?) throws -> EventRegistrationToken {
@@ -2447,15 +2449,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4443F532, Data2: 0xD2BA, Data3: 0x5AE2, Data4: ( 0xA9,0xB3,0x8D,0xE6,0x2B,0xD5,0xD4,0xA9 ) // 4443F532-D2BA-5AE2-A9B3-8DE62BD5D4A9
     ) 
 
-    public class ICoreWebView2_15: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_15: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__15 }
 
         public func get_FaviconUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__15.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FaviconUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -2490,7 +2494,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x61D0A57C, Data2: 0x6C4F, Data3: 0x50FF, Data4: ( 0xA1,0x37,0x31,0x4B,0x00,0x99,0xA2,0xB8 ) // 61D0A57C-6C4F-50FF-A137-314B0099A2B8
     ) 
 
-    public class ICoreWebView2_16: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_16: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__16 }
 
         public func PrintAsync(_ printSettings: WebView2Core.CoreWebView2PrintSettings?) throws -> WindowsFoundation.AnyIAsyncOperation<WebView2Core.CoreWebView2PrintStatus>? {
@@ -2523,7 +2527,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2345F9DB, Data2: 0x5488, Data3: 0x559A, Data4: ( 0x82,0xAF,0x90,0x86,0xCC,0x4F,0x79,0x88 ) // 2345F9DB-5488-559A-82AF-9086CC4F7988
     ) 
 
-    public class ICoreWebView2_17: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_17: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__17 }
 
         public func PostSharedBufferToScript(_ sharedBuffer: WebView2Core.CoreWebView2SharedBuffer?, _ access: WebView2Core.CoreWebView2SharedBufferAccess, _ additionalDataAsJson: String) throws {
@@ -2539,7 +2543,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x94F52E61, Data2: 0x9D75, Data3: 0x5A81, Data4: ( 0xAC,0xD3,0x83,0x0F,0xF2,0x9C,0xE6,0xF7 ) // 94F52E61-9D75-5A81-ACD3-830FF29CE6F7
     ) 
 
-    public class ICoreWebView2_18: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_18: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__18 }
 
         public func add_LaunchingExternalUriScheme(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2LaunchingExternalUriSchemeEventArgs?>?) throws -> EventRegistrationToken {
@@ -2564,7 +2568,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x35A94A5C, Data2: 0xE027, Data3: 0x5DC5, Data4: ( 0x8C,0x2B,0xC2,0xFC,0x7D,0x58,0x91,0x59 ) // 35A94A5C-E027-5DC5-8C2B-C2FC7D589159
     ) 
 
-    public class ICoreWebView2_19: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_19: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__19 }
 
         public func get_MemoryUsageTargetLevel() throws -> WebView2Core.CoreWebView2MemoryUsageTargetLevel {
@@ -2587,7 +2591,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x578CB133, Data2: 0x2873, Data3: 0x5408, Data4: ( 0xBD,0x9E,0x38,0x9B,0xBE,0x9F,0xA7,0xFA ) // 578CB133-2873-5408-BD9E-389BBE9FA7FA
     ) 
 
-    public class ICoreWebView2_2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__2 }
 
         public func get_CookieManager() throws -> WebView2Core.CoreWebView2CookieManager? {
@@ -2652,7 +2656,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x859C4805, Data2: 0xE988, Data3: 0x50D5, Data4: ( 0x85,0xD7,0xA5,0x06,0x43,0xFC,0x81,0x5E ) // 859C4805-E988-50D5-85D7-A50643FC815E
     ) 
 
-    public class ICoreWebView2_20: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_20: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__20 }
 
         public func get_FrameId() throws -> UInt32 {
@@ -2669,7 +2673,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF7FC7705, Data2: 0x7922, Data3: 0x5ABC, Data4: ( 0x9E,0x24,0xC6,0x4F,0x1C,0x14,0xB1,0x85 ) // F7FC7705-7922-5ABC-9E24-C64F1C14B185
     ) 
 
-    public class ICoreWebView2_21: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_21: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__21 }
 
         public func ExecuteScriptWithResultAsync(_ javaScript: String) throws -> WindowsFoundation.AnyIAsyncOperation<WebView2Core.CoreWebView2ExecuteScriptResult?>? {
@@ -2688,7 +2692,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD58AA4CF, Data2: 0x9B67, Data3: 0x5419, Data4: ( 0x85,0x65,0xF4,0x01,0xA9,0x8F,0xEE,0xB2 ) // D58AA4CF-9B67-5419-8565-F401A98FEEB2
     ) 
 
-    public class ICoreWebView2_22: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_22: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__22 }
 
     }
@@ -2697,7 +2701,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD6767391, Data2: 0xFDFE, Data3: 0x5B95, Data4: ( 0x96,0xAE,0x11,0xDE,0x6B,0x87,0x26,0xDD ) // D6767391-FDFE-5B95-96AE-11DE6B8726DD
     ) 
 
-    public class ICoreWebView2_23: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_23: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__23 }
 
     }
@@ -2706,7 +2710,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x469056B8, Data2: 0xE78D, Data3: 0x55ED, Data4: ( 0x9A,0xF1,0x20,0x7A,0x7F,0x60,0x91,0x1F ) // 469056B8-E78D-55ED-9AF1-207A7F60911F
     ) 
 
-    public class ICoreWebView2_24: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_24: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__24 }
 
         public func add_NotificationReceived(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2NotificationReceivedEventArgs?>?) throws -> EventRegistrationToken {
@@ -2731,7 +2735,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xB8E2EDCE, Data2: 0xD943, Data3: 0x5871, Data4: ( 0x83,0x97,0x48,0x3D,0xBD,0x6C,0x0F,0x9E ) // B8E2EDCE-D943-5871-8397-483DBD6C0F9E
     ) 
 
-    public class ICoreWebView2_25: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_25: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__25 }
 
         public func add_SaveAsUIShowing(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2SaveAsUIShowingEventArgs?>?) throws -> EventRegistrationToken {
@@ -2765,7 +2769,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xE7D803DD, Data2: 0xB2F4, Data3: 0x5FA3, Data4: ( 0x8E,0x63,0x11,0x44,0x89,0xD4,0x06,0x3D ) // E7D803DD-B2F4-5FA3-8E63-114489D4063D
     ) 
 
-    public class ICoreWebView2_26: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_26: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__26 }
 
         public func add_SaveFileSecurityCheckStarting(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2SaveFileSecurityCheckStartingEventArgs?>?) throws -> EventRegistrationToken {
@@ -2790,7 +2794,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD964F497, Data2: 0xFFDF, Data3: 0x5BCD, Data4: ( 0xBF,0x52,0xFF,0x45,0x85,0xF2,0xEB,0xC2 ) // D964F497-FFDF-5BCD-BF52-FF4585F2EBC2
     ) 
 
-    public class ICoreWebView2_27: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_27: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__27 }
 
         public func add_ScreenCaptureStarting(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2ScreenCaptureStartingEventArgs?>?) throws -> EventRegistrationToken {
@@ -2815,7 +2819,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6E43A033, Data2: 0xD2E9, Data3: 0x59FC, Data4: ( 0x88,0x56,0x88,0xD4,0xF7,0x43,0x8C,0x4D ) // 6E43A033-D2E9-59FC-8856-88D4F7438C4D
     ) 
 
-    public class ICoreWebView2_28: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_28: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__28 }
 
         public func get_Find() throws -> WebView2Core.CoreWebView2Find? {
@@ -2833,7 +2837,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA8C76AE7, Data2: 0x6170, Data3: 0x5DFE, Data4: ( 0x8F,0x00,0x79,0xCD,0x76,0xA9,0xB4,0xD9 ) // A8C76AE7-6170-5DFE-8F00-79CD76A9B4D9
     ) 
 
-    public class ICoreWebView2_3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__3 }
 
         public func get_IsSuspended() throws -> Bool {
@@ -2880,7 +2884,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4AC595CE, Data2: 0x1502, Data3: 0x5775, Data4: ( 0xB2,0xC8,0x22,0xC1,0x1A,0x36,0x9C,0x25 ) // 4AC595CE-1502-5775-B2C8-22C11A369C25
     ) 
 
-    public class ICoreWebView2_4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__4 }
 
         public func add_FrameCreated(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2FrameCreatedEventArgs?>?) throws -> EventRegistrationToken {
@@ -2921,7 +2925,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDD6AF643, Data2: 0x220C, Data3: 0x5DC6, Data4: ( 0xB0,0xA8,0x22,0xC4,0x1E,0x47,0x25,0x95 ) // DD6AF643-220C-5DC6-B0A8-22C41E472595
     ) 
 
-    public class ICoreWebView2_5: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_5: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__5 }
 
         public func add_ClientCertificateRequested(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2ClientCertificateRequestedEventArgs?>?) throws -> EventRegistrationToken {
@@ -2946,7 +2950,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x92B34B96, Data2: 0x853D, Data3: 0x5BB6, Data4: ( 0xAC,0x52,0x30,0x29,0x7C,0xE8,0x05,0xF1 ) // 92B34B96-853D-5BB6-AC52-30297CE805F1
     ) 
 
-    public class ICoreWebView2_6: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_6: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__6 }
 
         public func OpenTaskManagerWindow() throws {
@@ -2961,7 +2965,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF9B7107A, Data2: 0x2E09, Data3: 0x5596, Data4: ( 0xA0,0x33,0x91,0x1B,0xA1,0x23,0x15,0xF7 ) // F9B7107A-2E09-5596-A033-911BA12315F7
     ) 
 
-    public class ICoreWebView2_7: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_7: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__7 }
 
         public func PrintToPdfAsync(_ ResultFilePath: String, _ printSettings: WebView2Core.CoreWebView2PrintSettings?) throws -> WindowsFoundation.AnyIAsyncOperation<Bool>? {
@@ -2980,7 +2984,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xAA2503C0, Data2: 0x8D1C, Data3: 0x5A3D, Data4: ( 0xB8,0x98,0xF5,0x5F,0x75,0x95,0x26,0x8A ) // AA2503C0-8D1C-5A3D-B898-F55F7595268A
     ) 
 
-    public class ICoreWebView2_8: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_8: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__8 }
 
         public func get_IsMuted() throws -> Bool {
@@ -3043,7 +3047,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x64B2EC16, Data2: 0x0B29, Data3: 0x5216, Data4: ( 0xBF,0x86,0xE5,0x75,0xC8,0x8F,0x70,0x31 ) // 64B2EC16-0B29-5216-BF86-E575C88F7031
     ) 
 
-    public class ICoreWebView2_9: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_9: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__9 }
 
         public func get_IsDefaultDownloadDialogOpen() throws -> Bool {
@@ -3116,7 +3120,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2D988546, Data2: 0x9962, Data3: 0x516B, Data4: ( 0xBE,0x53,0x85,0x9F,0xB0,0xF5,0x01,0x79 ) // 2D988546-9962-516B-BE53-859FB0F50179
     ) 
 
-    public class ICoreWebView2_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__Manual }
 
         public func AddWebResourceRequestedFilter(_ uri: String, _ resourceContext: WebView2Core.CoreWebView2WebResourceContext, _ requestSourceKinds: WebView2Core.CoreWebView2WebResourceRequestSourceKinds) throws {
@@ -3139,7 +3143,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x57D0C484, Data2: 0xF304, Data3: 0x52D4, Data4: ( 0x85,0xA6,0x68,0xCF,0xAF,0xD6,0x3B,0x61 ) // 57D0C484-F304-52D4-85A6-68CFAFD63B61
     ) 
 
-    public class ICoreWebView2_Manual2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2_Manual2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2__Manual2 }
 
         public func PostWebMessageAsJson(_ webMessageAsJson: String, _ additionalObjects: WindowsFoundation.AnyIVectorView<Any?>?) throws {
@@ -3157,7 +3161,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x3A3F559A, Data2: 0xE5E9, Data3: 0x5338, Data4: ( 0xBB,0x67,0x4E,0xB0,0x50,0x4A,0x4F,0x14 ) // 3A3F559A-E5E9-5338-BB67-4EB0504A4F14
     ) 
 
-    public class ICoreWebView2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2 }
 
         public func get_Settings() throws -> WebView2Core.CoreWebView2Settings? {
@@ -3171,10 +3175,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Source() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Source(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -3204,10 +3210,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_DocumentTitle() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DocumentTitle(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -3627,7 +3635,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2AcceleratorKeyPressedEventArgs
 
-public final class CoreWebView2AcceleratorKeyPressedEventArgs : WinRTClass {
+public final class CoreWebView2AcceleratorKeyPressedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2AcceleratorKeyPressedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2AcceleratorKeyPressedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -3704,7 +3712,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4D03AA18, Data2: 0x806D, Data3: 0x5F10, Data4: ( 0x9A,0xD8,0xCF,0x5D,0x32,0x7A,0x58,0xFB ) // 4D03AA18-806D-5F10-9AD8-CF5D327A58FB
     ) 
 
-    public class ICoreWebView2AcceleratorKeyPressedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2AcceleratorKeyPressedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2AcceleratorKeyPressedEventArgs2 }
 
         public func get_IsBrowserAcceleratorKeyEnabled() throws -> Bool {
@@ -3727,7 +3735,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x41A56100, Data2: 0x92A5, Data3: 0x59D1, Data4: ( 0x9E,0x71,0x92,0x22,0xE3,0x3A,0xE3,0x8B ) // 41A56100-92A5-59D1-9E71-9222E33AE38B
     ) 
 
-    public class ICoreWebView2AcceleratorKeyPressedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2AcceleratorKeyPressedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2AcceleratorKeyPressedEventArgs }
 
         public func get_KeyEventKind() throws -> WebView2Core.CoreWebView2KeyEventKind {
@@ -3781,7 +3789,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2BasicAuthenticationRequestedEventArgs
 
-public final class CoreWebView2BasicAuthenticationRequestedEventArgs : WinRTClass {
+public final class CoreWebView2BasicAuthenticationRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2BasicAuthenticationRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -3851,24 +3859,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4B16330C, Data2: 0x4CA5, Data3: 0x555E, Data4: ( 0xAF,0x21,0x16,0x43,0x34,0x40,0x5F,0x63 ) // 4B16330C-4CA5-555E-AF21-164334405F63
     ) 
 
-    public class ICoreWebView2BasicAuthenticationRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2BasicAuthenticationRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationRequestedEventArgs }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationRequestedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Challenge() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationRequestedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Challenge(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -3909,7 +3921,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2BasicAuthenticationResponse
 
-public final class CoreWebView2BasicAuthenticationResponse : WinRTClass {
+public final class CoreWebView2BasicAuthenticationResponse : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2BasicAuthenticationResponse
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationResponse
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -3968,15 +3980,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x08DF33B9, Data2: 0x6E38, Data3: 0x5962, Data4: ( 0x9F,0xFD,0xCA,0xAB,0x3C,0x30,0xFB,0xC1 ) // 08DF33B9-6E38-5962-9FFD-CAAB3C30FBC1
     ) 
 
-    public class ICoreWebView2BasicAuthenticationResponse: WindowsFoundation.IInspectable {
+    public class ICoreWebView2BasicAuthenticationResponse: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationResponse }
 
         public func get_UserName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationResponse.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_UserName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -3989,10 +4003,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Password() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BasicAuthenticationResponse.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Password(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4008,7 +4024,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2BrowserExtension
 
-public final class CoreWebView2BrowserExtension : WinRTClass {
+public final class CoreWebView2BrowserExtension : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2BrowserExtension
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BrowserExtension
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -4077,24 +4093,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xBF991443, Data2: 0xEE4F, Data3: 0x57B8, Data4: ( 0xBF,0x2C,0x81,0xCD,0x6D,0xBE,0x11,0x53 ) // BF991443-EE4F-57B8-BF2C-81CD6DBE1153
     ) 
 
-    public class ICoreWebView2BrowserExtension: WindowsFoundation.IInspectable {
+    public class ICoreWebView2BrowserExtension: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BrowserExtension }
 
         public func get_Id() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BrowserExtension.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Id(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BrowserExtension.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4129,7 +4149,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2BrowserProcessExitedEventArgs
 
-public final class CoreWebView2BrowserProcessExitedEventArgs : WinRTClass {
+public final class CoreWebView2BrowserProcessExitedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2BrowserProcessExitedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BrowserProcessExitedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -4186,7 +4206,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x79963F77, Data2: 0x1484, Data3: 0x5A46, Data4: ( 0xB9,0x1F,0xDF,0xC5,0xC1,0xA0,0xCE,0x14 ) // 79963F77-1484-5A46-B91F-DFC5C1A0CE14
     ) 
 
-    public class ICoreWebView2BrowserProcessExitedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2BrowserProcessExitedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2BrowserProcessExitedEventArgs }
 
         public func get_BrowserProcessExitKind() throws -> WebView2Core.CoreWebView2BrowserProcessExitKind {
@@ -4210,7 +4230,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Certificate
 
-public final class CoreWebView2Certificate : WinRTClass {
+public final class CoreWebView2Certificate : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Certificate
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -4297,7 +4317,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4B9B0FE5, Data2: 0x0AD9, Data3: 0x5594, Data4: ( 0x81,0xE7,0xB1,0x8E,0xCC,0x06,0x36,0xDE ) // 4B9B0FE5-0AD9-5594-81E7-B18ECC0636DE
     ) 
 
-    public class CoreWebView2Certificate_Manual: WindowsFoundation.IInspectable {
+    public class CoreWebView2Certificate_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CCoreWebView2Certificate__Manual }
 
         public func ToCertificate() throws -> UWP.Certificate? {
@@ -4315,24 +4335,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x414A3B75, Data2: 0x1BC1, Data3: 0x55E1, Data4: ( 0x99,0x26,0x26,0x8C,0x0A,0x34,0x62,0xC7 ) // 414A3B75-1BC1-55E1-9926-268C0A3462C7
     ) 
 
-    public class ICoreWebView2Certificate: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Certificate: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate }
 
         public func get_Subject() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Subject(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Issuer() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Issuer(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4354,19 +4378,23 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_DerEncodedSerialNumber() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DerEncodedSerialNumber(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_DisplayName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DisplayName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4381,10 +4409,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func ToPemEncoding() throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Certificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.ToPemEncoding(pThis, &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -4393,7 +4423,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ClientCertificate
 
-public final class CoreWebView2ClientCertificate : WinRTClass {
+public final class CoreWebView2ClientCertificate : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ClientCertificate
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -4484,7 +4514,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xFAEFEFC2, Data2: 0x20C3, Data3: 0x5D86, Data4: ( 0x8A,0x74,0xF6,0xD8,0x7D,0x6F,0xF8,0xFA ) // FAEFEFC2-20C3-5D86-8A74-F6D87D6FF8FA
     ) 
 
-    public class CoreWebView2ClientCertificate_Manual: WindowsFoundation.IInspectable {
+    public class CoreWebView2ClientCertificate_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CCoreWebView2ClientCertificate__Manual }
 
         public func ToCertificate() throws -> UWP.Certificate? {
@@ -4502,24 +4532,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x091B39F2, Data2: 0x68DF, Data3: 0x52B4, Data4: ( 0x8F,0xB0,0xFD,0x35,0x61,0xAF,0x41,0xF2 ) // 091B39F2-68DF-52B4-8FB0-FD3561AF41F2
     ) 
 
-    public class ICoreWebView2ClientCertificate: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ClientCertificate: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate }
 
         public func get_Subject() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Subject(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Issuer() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Issuer(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4541,19 +4575,23 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_DerEncodedSerialNumber() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DerEncodedSerialNumber(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_DisplayName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DisplayName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4576,10 +4614,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func ToPemEncoding() throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificate.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.ToPemEncoding(pThis, &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -4588,7 +4628,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ClientCertificateRequestedEventArgs
 
-public final class CoreWebView2ClientCertificateRequestedEventArgs : WinRTClass {
+public final class CoreWebView2ClientCertificateRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ClientCertificateRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificateRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -4676,15 +4716,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x93287B55, Data2: 0x31F9, Data3: 0x55A0, Data4: ( 0xB6,0x8B,0xD9,0x84,0x1D,0x7E,0x1B,0xF4 ) // 93287B55-31F9-55A0-B68B-D9841D7E1BF4
     ) 
 
-    public class ICoreWebView2ClientCertificateRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ClientCertificateRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificateRequestedEventArgs }
 
         public func get_Host() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ClientCertificateRequestedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Host(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -4779,7 +4821,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2CompositionController
 
-public final class CoreWebView2CompositionController : WebView2Core.CoreWebView2Controller {
+public final class CoreWebView2CompositionController : WebView2Core.CoreWebView2Controller, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2CompositionController
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionController
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -4901,7 +4943,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x8CEF61B9, Data2: 0xFA55, Data3: 0x547D, Data4: ( 0xAA,0xE6,0x7B,0xCA,0xED,0x42,0x49,0xA2 ) // 8CEF61B9-FA55-547D-AAE6-7BCAED4249A2
     ) 
 
-    public class ICoreWebView2CompositionController2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CompositionController2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionController2 }
 
     }
@@ -4910,7 +4952,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xBBBECDCF, Data2: 0x0F03, Data3: 0x50F0, Data4: ( 0x8F,0x85,0x9C,0xBF,0x6C,0x9B,0xBE,0x10 ) // BBBECDCF-0F03-50F0-8F85-9CBF6C9BBE10
     ) 
 
-    public class ICoreWebView2CompositionController3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CompositionController3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionController3 }
 
         public func DragLeave() throws {
@@ -4925,7 +4967,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC950CB84, Data2: 0x2648, Data3: 0x5AD5, Data4: ( 0xBA,0xDD,0xBF,0xE6,0x59,0x68,0x2F,0xB6 ) // C950CB84-2648-5AD5-BADD-BFE659682FB6
     ) 
 
-    public class ICoreWebView2CompositionController4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CompositionController4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionController4 }
 
         public func add_NonClientRegionChanged(_ handler: TypedEventHandler<WebView2Core.CoreWebView2CompositionController?, WebView2Core.CoreWebView2NonClientRegionChangedEventArgs?>?) throws -> EventRegistrationToken {
@@ -4967,7 +5009,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x31BBB153, Data2: 0x11B2, Data3: 0x58E8, Data4: ( 0x9B,0xEB,0x69,0xF5,0xC8,0xE1,0x44,0x20 ) // 31BBB153-11B2-58E8-9BEB-69F5C8E14420
     ) 
 
-    public class ICoreWebView2CompositionController: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CompositionController: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionController }
 
         public func get_RootVisualTarget() throws -> Any? {
@@ -5054,7 +5096,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4DF0AB1F, Data2: 0x7F2A, Data3: 0x573B, Data4: ( 0xB8,0x1A,0xB9,0xB5,0x31,0x22,0x47,0x36 ) // 4DF0AB1F-7F2A-573B-B81A-B9B531224736
     ) 
 
-    public class ICoreWebView2CompositionControllerStatics: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CompositionControllerStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionControllerStatics }
 
     }
@@ -5063,7 +5105,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x48A321E7, Data2: 0x4F40, Data3: 0x526E, Data4: ( 0x83,0x7E,0x1E,0xB0,0xC4,0x77,0xB6,0x9D ) // 48A321E7-4F40-526E-837E-1EB0C477B69D
     ) 
 
-    public class ICoreWebView2CompositionControllerStatics2_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CompositionControllerStatics2_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CompositionControllerStatics2__Manual }
 
     }
@@ -5071,7 +5113,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ContentLoadingEventArgs
 
-public final class CoreWebView2ContentLoadingEventArgs : WinRTClass {
+public final class CoreWebView2ContentLoadingEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ContentLoadingEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContentLoadingEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -5128,7 +5170,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6CF95373, Data2: 0x946C, Data3: 0x5DAE, Data4: ( 0x9B,0x3E,0x0F,0xE2,0x3D,0x5A,0xA2,0x9F ) // 6CF95373-946C-5DAE-9B3E-0FE23D5AA29F
     ) 
 
-    public class ICoreWebView2ContentLoadingEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ContentLoadingEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContentLoadingEventArgs }
 
         public func get_IsErrorPage() throws -> Bool {
@@ -5152,7 +5194,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ContextMenuItem
 
-public final class CoreWebView2ContextMenuItem : WinRTClass {
+public final class CoreWebView2ContextMenuItem : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ContextMenuItem
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuItem
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -5251,24 +5293,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2A65706F, Data2: 0x941A, Data3: 0x52CD, Data4: ( 0x86,0x51,0xA1,0x65,0x58,0x6B,0x0A,0xBF ) // 2A65706F-941A-52CD-8651-A165586B0ABF
     ) 
 
-    public class ICoreWebView2ContextMenuItem: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ContextMenuItem: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuItem }
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuItem.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Label() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuItem.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Label(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5282,10 +5328,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ShortcutKeyDescription() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuItem.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ShortcutKeyDescription(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5364,7 +5412,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ContextMenuRequestedEventArgs
 
-public final class CoreWebView2ContextMenuRequestedEventArgs : WinRTClass {
+public final class CoreWebView2ContextMenuRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ContextMenuRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -5439,7 +5487,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD77BDD8C, Data2: 0x9B3E, Data3: 0x596E, Data4: ( 0xAE,0x80,0x32,0x0C,0x0D,0xF4,0xEC,0xBC ) // D77BDD8C-9B3E-596E-AE80-320C0DF4ECBC
     ) 
 
-    public class ICoreWebView2ContextMenuRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ContextMenuRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuRequestedEventArgs }
 
         public func get_MenuItems() throws -> WindowsFoundation.AnyIVector<WebView2Core.CoreWebView2ContextMenuItem?>? {
@@ -5510,7 +5558,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ContextMenuTarget
 
-public final class CoreWebView2ContextMenuTarget : WinRTClass {
+public final class CoreWebView2ContextMenuTarget : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ContextMenuTarget
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -5611,7 +5659,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x41E24E6A, Data2: 0x4612, Data3: 0x5BD9, Data4: ( 0x8E,0x61,0xE9,0x28,0x06,0x15,0x20,0x5E ) // 41E24E6A-4612-5BD9-8E61-E9280615205E
     ) 
 
-    public class ICoreWebView2ContextMenuTarget: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ContextMenuTarget: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget }
 
         public func get_Kind() throws -> WebView2Core.CoreWebView2ContextMenuTargetKind {
@@ -5640,19 +5688,23 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_PageUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_PageUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_FrameUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FrameUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5666,10 +5718,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_LinkUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_LinkUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5683,10 +5737,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_LinkText() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_LinkText(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5700,10 +5756,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_SourceUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_SourceUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5717,10 +5775,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_SelectionText() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ContextMenuTarget.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_SelectionText(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -5729,7 +5789,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Controller
 
-open class CoreWebView2Controller : WinRTClass {
+open class CoreWebView2Controller : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Controller
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Controller
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -5757,7 +5817,7 @@ open class CoreWebView2Controller : WinRTClass {
     override open func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? {
         return super.queryInterface(iid)
     }
-    private static var _ICoreWebView2ControllerFactory : __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ControllerFactory =  try! RoGetActivationFactory("Microsoft.Web.WebView2.Core.CoreWebView2Controller")
+    private static nonisolated(unsafe) var _ICoreWebView2ControllerFactory : __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ControllerFactory =  try! RoGetActivationFactory("Microsoft.Web.WebView2.Core.CoreWebView2Controller")
 
     private lazy var _ICoreWebView2Controller2: __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Controller2! = getInterfaceForCaching()
     public var defaultBackgroundColor : UWP.Color {
@@ -5952,7 +6012,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x0069C40B, Data2: 0x2E8A, Data3: 0x513F, Data4: ( 0x9D,0x9D,0xE0,0xC2,0xB6,0x4F,0x72,0x00 ) // 0069C40B-2E8A-513F-9D9D-E0C2B64F7200
     ) 
 
-    public class ICoreWebView2Controller2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Controller2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Controller2 }
 
         public func get_DefaultBackgroundColor() throws -> UWP.Color {
@@ -5975,7 +6035,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xE5BAE214, Data2: 0x791A, Data3: 0x5D13, Data4: ( 0x9B,0x76,0xA2,0x57,0xD9,0xFD,0xA2,0xAC ) // E5BAE214-791A-5D13-9B76-A257D9FDA2AC
     ) 
 
-    public class ICoreWebView2Controller3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Controller3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Controller3 }
 
         public func get_RasterizationScale() throws -> Double {
@@ -6042,7 +6102,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x94E2862D, Data2: 0x4638, Data3: 0x54BA, Data4: ( 0x92,0xCF,0xE3,0x1A,0x31,0x49,0x9B,0x78 ) // 94E2862D-4638-54BA-92CF-E31A31499B78
     ) 
 
-    public class ICoreWebView2Controller4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Controller4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Controller4 }
 
         public func get_AllowExternalDrop() throws -> Bool {
@@ -6065,7 +6125,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x527F6678, Data2: 0x8629, Data3: 0x5C2A, Data4: ( 0xBC,0x3B,0x8D,0x5C,0x95,0xE2,0xB9,0xBC ) // 527F6678-8629-5C2A-BC3B-8D5C95E2B9BC
     ) 
 
-    public class ICoreWebView2PrivatePartialController: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PrivatePartialController: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrivatePartialController }
 
         public func get_IsBrowserHitTransparent() throws -> Bool {
@@ -6082,7 +6142,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA588121C, Data2: 0x53BF, Data3: 0x590E, Data4: ( 0x80,0xE5,0x29,0xD7,0x29,0xCB,0xD7,0x43 ) // A588121C-53BF-590E-80E5-29D729CBD743
     ) 
 
-    public class ICoreWebView2Controller: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Controller: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Controller }
 
         public func get_IsVisible() throws -> Bool {
@@ -6261,7 +6321,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x270B2C5B, Data2: 0xC3A9, Data3: 0x53D8, Data4: ( 0xA5,0xCA,0x26,0x2E,0xA9,0xEA,0x62,0xE8 ) // 270B2C5B-C3A9-53D8-A5CA-262EA9EA62E8
     ) 
 
-    public class ICoreWebView2ControllerFactory: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerFactory: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerFactory }
 
     }
@@ -6269,7 +6329,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ControllerOptions
 
-public final class CoreWebView2ControllerOptions : WinRTClass {
+public final class CoreWebView2ControllerOptions : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ControllerOptions
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -6349,15 +6409,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x41B69E93, Data2: 0xCC17, Data3: 0x5C7D, Data4: ( 0xA0,0xC8,0xFA,0x21,0xC2,0x7A,0xAD,0xB6 ) // 41B69E93-CC17-5C7D-A0C8-FA21C27AADB6
     ) 
 
-    public class ICoreWebView2ControllerOptions2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerOptions2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions2 }
 
         public func get_ScriptLocale() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ScriptLocale(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -6374,7 +6436,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD8DE3799, Data2: 0x3BD3, Data3: 0x5656, Data4: ( 0xA9,0xFE,0xEF,0x2C,0xB8,0x87,0x92,0x39 ) // D8DE3799-3BD3-5656-A9FE-EF2CB8879239
     ) 
 
-    public class ICoreWebView2ControllerOptions3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerOptions3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions3 }
 
         public func get_DefaultBackgroundColor() throws -> UWP.Color {
@@ -6397,7 +6459,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x650FCF6C, Data2: 0x966D, Data3: 0x542E, Data4: ( 0x86,0xE5,0x88,0x89,0xD6,0xC7,0x34,0xA5 ) // 650FCF6C-966D-542E-86E5-8889D6C734A5
     ) 
 
-    public class ICoreWebView2ControllerOptions4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerOptions4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions4 }
 
         public func get_AllowHostInputProcessing() throws -> Bool {
@@ -6420,15 +6482,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x3337E821, Data2: 0x3606, Data3: 0x5A0E, Data4: ( 0x8E,0x2F,0x0C,0x1E,0x57,0xD7,0x43,0xF7 ) // 3337E821-3606-5A0E-8E2F-0C1E57D743F7
     ) 
 
-    public class ICoreWebView2ControllerOptions: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerOptions: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions }
 
         public func get_ProfileName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerOptions.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ProfileName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -6458,7 +6522,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ControllerWindowReference
 
-public final class CoreWebView2ControllerWindowReference : WinRTClass {
+public final class CoreWebView2ControllerWindowReference : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ControllerWindowReference
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerWindowReference
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -6524,7 +6588,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x0FEDDAD4, Data2: 0x48A3, Data3: 0x5CC4, Data4: ( 0x9F,0x61,0xE7,0xAD,0xFD,0x1E,0x9C,0x76 ) // 0FEDDAD4-48A3-5CC4-9F61-E7ADFD1E9C76
     ) 
 
-    public class ICoreWebView2ControllerWindowReference: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerWindowReference: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerWindowReference }
 
         public func get_WindowHandle() throws -> UInt64 {
@@ -6550,7 +6614,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDDF6EBF1, Data2: 0xEBC6, Data3: 0x5A34, Data4: ( 0x90,0x08,0x66,0x1C,0x3A,0x2E,0xB7,0x67 ) // DDF6EBF1-EBC6-5A34-9008-661C3A2EB767
     ) 
 
-    public class ICoreWebView2ControllerWindowReferenceStatics: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ControllerWindowReferenceStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ControllerWindowReferenceStatics }
 
         public func CreateFromWindowHandle(_ windowHandle: UInt64) throws -> WebView2Core.CoreWebView2ControllerWindowReference? {
@@ -6576,7 +6640,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Cookie
 
-public final class CoreWebView2Cookie : WinRTClass {
+public final class CoreWebView2Cookie : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Cookie
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Cookie
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -6666,24 +6730,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x52F670FE, Data2: 0x8CA2, Data3: 0x5AAD, Data4: ( 0xAE,0xDB,0x25,0xF7,0x90,0x3B,0x70,0x38 ) // 52F670FE-8CA2-5AAD-AEDB-25F7903B7038
     ) 
 
-    public class ICoreWebView2Cookie: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Cookie: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Cookie }
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Cookie.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Value() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Cookie.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Value(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -6696,19 +6764,23 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Domain() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Cookie.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Domain(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Path() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Cookie.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Path(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -6781,7 +6853,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2CookieManager
 
-public final class CoreWebView2CookieManager : WinRTClass {
+public final class CoreWebView2CookieManager : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2CookieManager
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CookieManager
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -6864,7 +6936,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x9BCCA0EA, Data2: 0x7225, Data3: 0x577A, Data4: ( 0xBB,0x23,0xC7,0xC9,0x80,0x23,0x15,0x4E ) // 9BCCA0EA-7225-577A-BB23-C7C98023154E
     ) 
 
-    public class ICoreWebView2CookieManager_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CookieManager_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CookieManager__Manual }
 
         public func GetCookiesAsync(_ uri: String) throws -> WindowsFoundation.AnyIAsyncOperation<WindowsFoundation.AnyIVectorView<WebView2Core.CoreWebView2Cookie?>?>? {
@@ -6883,7 +6955,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4098F516, Data2: 0xADCA, Data3: 0x5563, Data4: ( 0xAA,0xA5,0xD7,0xAF,0xFD,0x84,0x7A,0xA3 ) // 4098F516-ADCA-5563-AAA5-D7AFFD847AA3
     ) 
 
-    public class ICoreWebView2CookieManager: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CookieManager: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CookieManager }
 
         public func CreateCookie(_ name: String, _ value: String, _ Domain: String, _ Path: String) throws -> WebView2Core.CoreWebView2Cookie? {
@@ -6948,7 +7020,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2CustomSchemeRegistration
 
-public final class CoreWebView2CustomSchemeRegistration : WinRTClass {
+public final class CoreWebView2CustomSchemeRegistration : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2CustomSchemeRegistration
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CustomSchemeRegistration
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -7022,15 +7094,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x074FF15C, Data2: 0x7D7F, Data3: 0x5101, Data4: ( 0xA0,0x2E,0xC0,0x77,0xC5,0xE2,0x1C,0x41 ) // 074FF15C-7D7F-5101-A02E-C077C5E21C41
     ) 
 
-    public class ICoreWebView2CustomSchemeRegistration_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CustomSchemeRegistration_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CustomSchemeRegistration__Manual }
 
         public func get_SchemeName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CustomSchemeRegistration__Manual.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_SchemeName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -7049,7 +7123,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x16DC60D9, Data2: 0xDDEC, Data3: 0x5C3D, Data4: ( 0xBC,0x1F,0x44,0x08,0xD1,0x87,0x5A,0xF1 ) // 16DC60D9-DDEC-5C3D-BC1F-4408D1875AF1
     ) 
 
-    public class ICoreWebView2CustomSchemeRegistration: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CustomSchemeRegistration: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CustomSchemeRegistration }
 
         public func get_TreatAsSecure() throws -> Int32 {
@@ -7086,7 +7160,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x309DDDFA, Data2: 0xFF3E, Data3: 0x5D8D, Data4: ( 0xA1,0x8A,0xC1,0x34,0x1F,0x32,0x5E,0xA7 ) // 309DDDFA-FF3E-5D8D-A18A-C1341F325EA7
     ) 
 
-    public class ICoreWebView2CustomSchemeRegistrationFactory: WindowsFoundation.IInspectable {
+    public class ICoreWebView2CustomSchemeRegistrationFactory: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2CustomSchemeRegistrationFactory }
 
         public func CreateInstance(_ schemeName: String) throws -> ICoreWebView2CustomSchemeRegistration {
@@ -7104,7 +7178,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2DOMContentLoadedEventArgs
 
-public final class CoreWebView2DOMContentLoadedEventArgs : WinRTClass {
+public final class CoreWebView2DOMContentLoadedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2DOMContentLoadedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DOMContentLoadedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -7157,7 +7231,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC474D0A3, Data2: 0x24AC, Data3: 0x59FC, Data4: ( 0xB7,0x8B,0xDA,0x75,0x62,0xA6,0xA0,0x52 ) // C474D0A3-24AC-59FC-B78B-DA7562A6A052
     ) 
 
-    public class ICoreWebView2DOMContentLoadedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DOMContentLoadedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DOMContentLoadedEventArgs }
 
         public func get_NavigationId() throws -> UInt64 {
@@ -7173,7 +7247,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2DevToolsProtocolEventReceivedEventArgs
 
-public final class CoreWebView2DevToolsProtocolEventReceivedEventArgs : WinRTClass {
+public final class CoreWebView2DevToolsProtocolEventReceivedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2DevToolsProtocolEventReceivedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceivedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -7232,15 +7306,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x221728BA, Data2: 0x635E, Data3: 0x50D2, Data4: ( 0xBD,0x3C,0xFD,0x22,0xF4,0x11,0x39,0x78 ) // 221728BA-635E-50D2-BD3C-FD22F4113978
     ) 
 
-    public class ICoreWebView2DevToolsProtocolEventReceivedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DevToolsProtocolEventReceivedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceivedEventArgs2 }
 
         public func get_SessionId() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceivedEventArgs2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_SessionId(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -7250,15 +7326,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xB6A4B41D, Data2: 0xFD18, Data3: 0x59FA, Data4: ( 0x92,0x3A,0xC5,0x75,0x55,0xD9,0x60,0xCE ) // B6A4B41D-FD18-59FA-923A-C57555D960CE
     ) 
 
-    public class ICoreWebView2DevToolsProtocolEventReceivedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DevToolsProtocolEventReceivedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceivedEventArgs }
 
         public func get_ParameterObjectAsJson() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceivedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ParameterObjectAsJson(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -7267,7 +7345,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2DevToolsProtocolEventReceiver
 
-public final class CoreWebView2DevToolsProtocolEventReceiver : WinRTClass {
+public final class CoreWebView2DevToolsProtocolEventReceiver : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2DevToolsProtocolEventReceiver
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceiver
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -7328,7 +7406,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xB2A2BE79, Data2: 0x65FC, Data3: 0x5537, Data4: ( 0x87,0x15,0x3D,0x92,0xBF,0x31,0x09,0x0B ) // B2A2BE79-65FC-5537-8715-3D92BF31090B
     ) 
 
-    public class ICoreWebView2DevToolsProtocolEventReceiver: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DevToolsProtocolEventReceiver: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DevToolsProtocolEventReceiver }
 
         public func add_DevToolsProtocolEventReceived(_ handler: TypedEventHandler<WebView2Core.CoreWebView2?, WebView2Core.CoreWebView2DevToolsProtocolEventReceivedEventArgs?>?) throws -> EventRegistrationToken {
@@ -7352,7 +7430,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2DownloadOperation
 
-public final class CoreWebView2DownloadOperation : WinRTClass {
+public final class CoreWebView2DownloadOperation : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2DownloadOperation
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -7489,33 +7567,39 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xAFE73E6B, Data2: 0xE760, Data3: 0x5A06, Data4: ( 0x9B,0xF6,0x1E,0x74,0x3C,0x13,0xCD,0x2D ) // AFE73E6B-E760-5A06-9BF6-1E743C13CD2D
     ) 
 
-    public class ICoreWebView2DownloadOperation: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DownloadOperation: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_ContentDisposition() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ContentDisposition(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_MimeType() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_MimeType(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -7537,19 +7621,23 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_EstimatedEndTime() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_EstimatedEndTime(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_ResultFilePath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadOperation.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ResultFilePath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -7648,7 +7736,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2DownloadStartingEventArgs
 
-public final class CoreWebView2DownloadStartingEventArgs : WinRTClass {
+public final class CoreWebView2DownloadStartingEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2DownloadStartingEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadStartingEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -7720,7 +7808,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x45D982BA, Data2: 0x9256, Data3: 0x5B35, Data4: ( 0xB0,0x23,0x26,0xA4,0x38,0x59,0x91,0x10 ) // 45D982BA-9256-5B35-B023-26A438599110
     ) 
 
-    public class ICoreWebView2DownloadStartingEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2DownloadStartingEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadStartingEventArgs }
 
         public func get_DownloadOperation() throws -> WebView2Core.CoreWebView2DownloadOperation? {
@@ -7748,10 +7836,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ResultFilePath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2DownloadStartingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ResultFilePath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -7790,7 +7880,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Environment
 
-public final class CoreWebView2Environment : WinRTClass {
+public final class CoreWebView2Environment : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Environment
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -8007,7 +8097,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC224E69C, Data2: 0x1EFD, Data3: 0x5ECC, Data4: ( 0xAD,0xC8,0x2B,0x52,0xE7,0xB9,0x7C,0xE5 ) // C224E69C-1EFD-5ECC-ADC8-2B52E7B97CE5
     ) 
 
-    public class ICoreWebView2Environment10: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment10: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment10 }
 
         public func CreateCoreWebView2ControllerOptions() throws -> WebView2Core.CoreWebView2ControllerOptions? {
@@ -8025,15 +8115,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDA23D64C, Data2: 0x8B61, Data3: 0x5B6C, Data4: ( 0x85,0x81,0xF6,0xA6,0x88,0xAB,0xD7,0xCD ) // DA23D64C-8B61-5B6C-8581-F6A688ABD7CD
     ) 
 
-    public class ICoreWebView2Environment11: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment11: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment11 }
 
         public func get_FailureReportFolderPath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment11.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FailureReportFolderPath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8043,7 +8135,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x82531DDB, Data2: 0xBE63, Data3: 0x5254, Data4: ( 0x81,0x2F,0x88,0x0D,0x9F,0x0E,0xC5,0x4E ) // 82531DDB-BE63-5254-812F-880D9F0EC54E
     ) 
 
-    public class ICoreWebView2Environment12: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment12: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment12 }
 
         public func CreateSharedBuffer(_ Size: UInt64) throws -> WebView2Core.CoreWebView2SharedBuffer? {
@@ -8061,7 +8153,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x22C97F2F, Data2: 0x8A28, Data3: 0x5794, Data4: ( 0x94,0x1C,0xA2,0x5B,0xCC,0x3C,0xF4,0x7E ) // 22C97F2F-8A28-5794-941C-A25BCC3CF47E
     ) 
 
-    public class ICoreWebView2Environment13: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment13: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment13 }
 
         public func GetProcessExtendedInfosAsync() throws -> WindowsFoundation.AnyIAsyncOperation<WindowsFoundation.AnyIVectorView<WebView2Core.CoreWebView2ProcessExtendedInfo?>?>? {
@@ -8079,7 +8171,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x39F9505F, Data2: 0x0D1F, Data3: 0x5284, Data4: ( 0x9F,0xA9,0x9D,0xBD,0x81,0x89,0x73,0xFA ) // 39F9505F-0D1F-5284-9FA9-9DBD818973FA
     ) 
 
-    public class ICoreWebView2Environment14: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment14: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment14 }
 
         public func CreateWebFileSystemFileHandle(_ Path: String, _ Permission: WebView2Core.CoreWebView2FileSystemHandlePermission) throws -> WebView2Core.CoreWebView2FileSystemHandle? {
@@ -8108,7 +8200,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x37B49C50, Data2: 0xB262, Data3: 0x5563, Data4: ( 0xA5,0xED,0xAE,0x60,0x18,0x24,0x95,0xC0 ) // 37B49C50-B262-5563-A5ED-AE60182495C0
     ) 
 
-    public class ICoreWebView2Environment15: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment15: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment15 }
 
         public func CreateFindOptions() throws -> WebView2Core.CoreWebView2FindOptions? {
@@ -8126,7 +8218,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x0B634668, Data2: 0x1017, Data3: 0x5FC7, Data4: ( 0x99,0x21,0xF1,0xF5,0x18,0x66,0xA8,0xC0 ) // 0B634668-1017-5FC7-9921-F1F51866A8C0
     ) 
 
-    public class ICoreWebView2Environment2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment2 }
 
         public func CreateWebResourceRequest(_ uri: String, _ Method: String, _ postData: UWP.AnyIRandomAccessStream?, _ Headers: String) throws -> WebView2Core.CoreWebView2WebResourceRequest? {
@@ -8149,7 +8241,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x5E33F46C, Data2: 0xC0B9, Data3: 0x5126, Data4: ( 0x88,0x40,0x17,0xF9,0xC1,0x1B,0x3A,0x8A ) // 5E33F46C-C0B9-5126-8840-17F9C11B3A8A
     ) 
 
-    public class ICoreWebView2Environment3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment3 }
 
         public func CreateCoreWebView2CompositionControllerAsync(_ ParentWindow: WebView2Core.CoreWebView2ControllerWindowReference?) throws -> WindowsFoundation.AnyIAsyncOperation<WebView2Core.CoreWebView2CompositionController?>? {
@@ -8176,7 +8268,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6DB697DA, Data2: 0xEEBD, Data3: 0x5818, Data4: ( 0x87,0x90,0x1F,0xE5,0x7E,0xF3,0x19,0xE2 ) // 6DB697DA-EEBD-5818-8790-1FE57EF319E2
     ) 
 
-    public class ICoreWebView2Environment4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment4 }
 
     }
@@ -8185,7 +8277,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF33399AF, Data2: 0xE4D3, Data3: 0x59DC, Data4: ( 0xAC,0x38,0x83,0x97,0xAA,0xDC,0xED,0xB1 ) // F33399AF-E4D3-59DC-AC38-8397AADCEDB1
     ) 
 
-    public class ICoreWebView2Environment5: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment5: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment5 }
 
         public func add_BrowserProcessExited(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Environment?, WebView2Core.CoreWebView2BrowserProcessExitedEventArgs?>?) throws -> EventRegistrationToken {
@@ -8210,7 +8302,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x965D538F, Data2: 0x5958, Data3: 0x5D98, Data4: ( 0x89,0x72,0xF6,0x22,0x02,0x1D,0xF4,0x02 ) // 965D538F-5958-5D98-8972-F622021DF402
     ) 
 
-    public class ICoreWebView2Environment6: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment6: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment6 }
 
         public func CreatePrintSettings() throws -> WebView2Core.CoreWebView2PrintSettings? {
@@ -8228,15 +8320,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xE1F44FE2, Data2: 0xFC54, Data3: 0x5383, Data4: ( 0xA3,0x83,0xC8,0x7E,0x1D,0xA9,0x6B,0x83 ) // E1F44FE2-FC54-5383-A383-C87E1DA96B83
     ) 
 
-    public class ICoreWebView2Environment7: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment7: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment7 }
 
         public func get_UserDataFolder() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment7.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_UserDataFolder(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8246,7 +8340,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDB67C807, Data2: 0xD0DB, Data3: 0x5980, Data4: ( 0xA3,0xA9,0x75,0xEF,0x8F,0x63,0xD6,0xF6 ) // DB67C807-D0DB-5980-A3A9-75EF8F63D6F6
     ) 
 
-    public class ICoreWebView2Environment8: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment8: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment8 }
 
         public func add_ProcessInfosChanged(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Environment?, Any?>?) throws -> EventRegistrationToken {
@@ -8280,7 +8374,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC8213EC7, Data2: 0x7DC9, Data3: 0x5468, Data4: ( 0xA8,0x8B,0x15,0xC6,0xB7,0x14,0x44,0x78 ) // C8213EC7-7DC9-5468-A88B-15C6B7144478
     ) 
 
-    public class ICoreWebView2Environment9: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment9: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment9 }
 
         public func CreateContextMenuItem(_ Label: String, _ iconStream: UWP.AnyIRandomAccessStream?, _ Kind: WebView2Core.CoreWebView2ContextMenuItemKind) throws -> WebView2Core.CoreWebView2ContextMenuItem? {
@@ -8301,7 +8395,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF51CFABE, Data2: 0x73AD, Data3: 0x5635, Data4: ( 0xA9,0x35,0x63,0x86,0xAE,0xF9,0x23,0x8E ) // F51CFABE-73AD-5635-A935-6386AEF9238E
     ) 
 
-    public class ICoreWebView2Environment_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment__Manual }
 
         public func CreateCoreWebView2ControllerAsync(_ ParentWindow: WebView2Core.CoreWebView2ControllerWindowReference?, _ options: WebView2Core.CoreWebView2ControllerOptions?) throws -> WindowsFoundation.AnyIAsyncOperation<WebView2Core.CoreWebView2Controller?>? {
@@ -8328,15 +8422,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD8CC7831, Data2: 0xB783, Data3: 0x556B, Data4: ( 0xB9,0xCE,0x89,0x9C,0x1E,0x95,0xD5,0x85 ) // D8CC7831-B783-556B-B9CE-899C1E95D585
     ) 
 
-    public class ICoreWebView2Environment: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Environment: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment }
 
         public func get_BrowserVersionString() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Environment.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_BrowserVersionString(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8384,7 +8480,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x0E33F804, Data2: 0xF20B, Data3: 0x5635, Data4: ( 0x84,0x91,0x16,0x2A,0xAA,0x27,0x51,0x7B ) // 0E33F804-F20B-5635-8491-162AAA27517B
     ) 
 
-    public class ICoreWebView2EnvironmentStatics: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentStatics }
 
         public func CreateAsync() throws -> WindowsFoundation.AnyIAsyncOperation<WebView2Core.CoreWebView2Environment?>? {
@@ -8409,20 +8505,24 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func GetAvailableBrowserVersionString() throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentStatics.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.GetAvailableBrowserVersionString(pThis, &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
         public func GetAvailableBrowserVersionString2(_ browserExecutableFolder: String) throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             let _browserExecutableFolder = try! HString(browserExecutableFolder)
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentStatics.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.GetAvailableBrowserVersionString2(pThis, _browserExecutableFolder.get(), &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -8442,16 +8542,18 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDCBA13E4, Data2: 0xEE49, Data3: 0x5860, Data4: ( 0x84,0x99,0xC4,0x91,0x61,0xA7,0xD8,0xCE ) // DCBA13E4-EE49-5860-8499-C49161A7D8CE
     ) 
 
-    public class ICoreWebView2EnvironmentStatics2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentStatics2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentStatics2 }
 
         public func GetAvailableBrowserVersionStringWithOptions(_ browserExecutableFolder: String, _ options: WebView2Core.CoreWebView2EnvironmentOptions?) throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             let _browserExecutableFolder = try! HString(browserExecutableFolder)
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentStatics2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.GetAvailableBrowserVersionStringWithOptions(pThis, _browserExecutableFolder.get(), RawPointer(options), &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -8460,7 +8562,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2EnvironmentOptions
 
-public final class CoreWebView2EnvironmentOptions : WinRTClass {
+public final class CoreWebView2EnvironmentOptions : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2EnvironmentOptions
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -8592,7 +8694,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xE77350FB, Data2: 0x77A1, Data3: 0x56F7, Data4: ( 0xBE,0x95,0xEB,0x7F,0x8A,0x7A,0x30,0x72 ) // E77350FB-77A1-56F7-BE95-EB7F8A7A3072
     ) 
 
-    public class ICoreWebView2EnvironmentOptions2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions2 }
 
         public func get_ExclusiveUserDataFolderAccess() throws -> Bool {
@@ -8615,7 +8717,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x48AB919D, Data2: 0x2444, Data3: 0x5E8C, Data4: ( 0xA6,0xF6,0xAB,0xA8,0x40,0xD6,0xC5,0xFF ) // 48AB919D-2444-5E8C-A6F6-ABA840D6C5FF
     ) 
 
-    public class ICoreWebView2EnvironmentOptions3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions3 }
 
         public func get_IsCustomCrashReportingEnabled() throws -> Bool {
@@ -8638,7 +8740,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA2CB850F, Data2: 0xCD14, Data3: 0x5A7D, Data4: ( 0x9C,0x98,0x53,0xFD,0x51,0xEC,0x98,0x58 ) // A2CB850F-CD14-5A7D-9C98-53FD51EC9858
     ) 
 
-    public class ICoreWebView2EnvironmentOptions4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions4 }
 
     }
@@ -8647,7 +8749,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x36B1CA6C, Data2: 0xE06C, Data3: 0x5050, Data4: ( 0x8E,0xF9,0x24,0x7C,0x5A,0x7A,0xA9,0xC9 ) // 36B1CA6C-E06C-5050-8EF9-247C5A7AA9C9
     ) 
 
-    public class ICoreWebView2EnvironmentOptions5: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions5: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions5 }
 
         public func get_EnableTrackingPrevention() throws -> Bool {
@@ -8670,7 +8772,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xEB5B14C2, Data2: 0x6F05, Data3: 0x514E, Data4: ( 0xB1,0x9A,0x76,0x74,0x4D,0x1C,0xE6,0x84 ) // EB5B14C2-6F05-514E-B19A-76744D1CE684
     ) 
 
-    public class ICoreWebView2EnvironmentOptions6: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions6: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions6 }
 
         public func get_AreBrowserExtensionsEnabled() throws -> Bool {
@@ -8693,7 +8795,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x7447B9ED, Data2: 0xA60D, Data3: 0x5AF8, Data4: ( 0xAB,0x2A,0x56,0xC5,0x44,0xBC,0x35,0x6A ) // 7447B9ED-A60D-5AF8-AB2A-56C544BC356A
     ) 
 
-    public class ICoreWebView2EnvironmentOptions7: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions7: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions7 }
 
         public func get_ChannelSearchKind() throws -> WebView2Core.CoreWebView2ChannelSearchKind {
@@ -8730,7 +8832,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF143E9D2, Data2: 0x2669, Data3: 0x5B6A, Data4: ( 0x8F,0x88,0x7B,0x05,0xC9,0xE1,0xEF,0x4D ) // F143E9D2-2669-5B6A-8F88-7B05C9E1EF4D
     ) 
 
-    public class ICoreWebView2EnvironmentOptions8: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions8: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions8 }
 
         public func get_ScrollBarStyle() throws -> WebView2Core.CoreWebView2ScrollbarStyle {
@@ -8753,7 +8855,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x1F104443, Data2: 0xEA93, Data3: 0x5A37, Data4: ( 0xB7,0x91,0x34,0xE6,0xA3,0x11,0x72,0xED ) // 1F104443-EA93-5A37-B791-34E6A31172ED
     ) 
 
-    public class ICoreWebView2EnvironmentOptions_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions__Manual }
 
     }
@@ -8762,7 +8864,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x665E9C11, Data2: 0xCA1B, Data3: 0x5255, Data4: ( 0xA6,0xF5,0xD7,0x41,0xAC,0x39,0xE1,0x8F ) // 665E9C11-CA1B-5255-A6F5-D741AC39E18F
     ) 
 
-    public class ICoreWebView2EnvironmentOptions_Manual3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions_Manual3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions__Manual3 }
 
         public func get_CustomSchemeRegistrations() throws -> WindowsFoundation.AnyIVector<WebView2Core.CoreWebView2CustomSchemeRegistration?>? {
@@ -8788,15 +8890,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x25D6DC39, Data2: 0x0062, Data3: 0x5735, Data4: ( 0x8B,0x09,0xA6,0xF5,0x35,0xF1,0x9E,0x97 ) // 25D6DC39-0062-5735-8B09-A6F535F19E97
     ) 
 
-    public class ICoreWebView2EnvironmentOptions: WindowsFoundation.IInspectable {
+    public class ICoreWebView2EnvironmentOptions: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions }
 
         public func get_AdditionalBrowserArguments() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_AdditionalBrowserArguments(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8809,10 +8913,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Language() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Language(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8825,10 +8931,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_TargetCompatibleBrowserVersion() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2EnvironmentOptions.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_TargetCompatibleBrowserVersion(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8858,7 +8966,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ExecuteScriptResult
 
-public final class CoreWebView2ExecuteScriptResult : WinRTClass {
+public final class CoreWebView2ExecuteScriptResult : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ExecuteScriptResult
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ExecuteScriptResult
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -8925,17 +9033,19 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x5931BC73, Data2: 0x376C, Data3: 0x5BA7, Data4: ( 0xBC,0xBB,0x3C,0xAE,0xC6,0xD1,0xFF,0x5B ) // 5931BC73-376C-5BA7-BCBB-3CAEC6D1FF5B
     ) 
 
-    public class ICoreWebView2ExecuteScriptResult_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ExecuteScriptResult_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ExecuteScriptResult__Manual }
 
         public func TryGetResultAsString(_ stringResult: inout String) throws -> Int32 {
             var result: INT32 = 0
             var _stringResult: HSTRING?
+            defer {
+                WindowsDeleteString(_stringResult)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ExecuteScriptResult__Manual.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.TryGetResultAsString(pThis, &_stringResult, &result))
             }
             stringResult = .init(from: _stringResult)
-            WindowsDeleteString(_stringResult)
             return result
         }
 
@@ -8945,7 +9055,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x9BEF80F9, Data2: 0x580C, Data3: 0x56A0, Data4: ( 0x8D,0xB9,0x75,0xEC,0x79,0x2C,0x84,0x21 ) // 9BEF80F9-580C-56A0-8DB9-75EC792C8421
     ) 
 
-    public class ICoreWebView2ExecuteScriptResult: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ExecuteScriptResult: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ExecuteScriptResult }
 
         public func get_Succeeded() throws -> Bool {
@@ -8958,10 +9068,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ResultAsJson() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ExecuteScriptResult.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ResultAsJson(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -8979,7 +9091,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2File
 
-public final class CoreWebView2File : WinRTClass {
+public final class CoreWebView2File : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2File
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2File
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -9032,15 +9144,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xCAB45512, Data2: 0x9594, Data3: 0x50F1, Data4: ( 0xAC,0x3C,0x9C,0xC1,0x03,0xB5,0x74,0xA3 ) // CAB45512-9594-50F1-AC3C-9CC103B574A3
     ) 
 
-    public class ICoreWebView2File: WindowsFoundation.IInspectable {
+    public class ICoreWebView2File: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2File }
 
         public func get_Path() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2File.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Path(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -9049,7 +9163,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2FileSystemHandle
 
-public final class CoreWebView2FileSystemHandle : WinRTClass {
+public final class CoreWebView2FileSystemHandle : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2FileSystemHandle
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FileSystemHandle
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -9110,7 +9224,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x241CB4C8, Data2: 0x0021, Data3: 0x5F72, Data4: ( 0x8B,0xF2,0xE1,0x41,0xDC,0xE4,0xC1,0x51 ) // 241CB4C8-0021-5F72-8BF2-E141DCE4C151
     ) 
 
-    public class ICoreWebView2FileSystemHandle: WindowsFoundation.IInspectable {
+    public class ICoreWebView2FileSystemHandle: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FileSystemHandle }
 
         public func get_Kind() throws -> WebView2Core.CoreWebView2FileSystemHandleKind {
@@ -9123,10 +9237,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Path() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FileSystemHandle.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Path(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -9143,7 +9259,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Find
 
-public final class CoreWebView2Find : WinRTClass {
+public final class CoreWebView2Find : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Find
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Find
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -9240,7 +9356,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD9AFBD37, Data2: 0xAEB2, Data3: 0x5109, Data4: ( 0xBB,0x8F,0x6F,0xF2,0x7C,0xF9,0xD2,0x79 ) // D9AFBD37-AEB2-5109-BB8F-6FF27CF9D279
     ) 
 
-    public class ICoreWebView2Find: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Find: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Find }
 
         public func get_ActiveMatchIndex() throws -> Int32 {
@@ -9323,7 +9439,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2FindOptions
 
-public final class CoreWebView2FindOptions : WinRTClass {
+public final class CoreWebView2FindOptions : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2FindOptions
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FindOptions
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -9397,15 +9513,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x157B920B, Data2: 0xE1DC, Data3: 0x5792, Data4: ( 0x8A,0x21,0x26,0xA1,0xC8,0x82,0xC3,0xF6 ) // 157B920B-E1DC-5792-8A21-26A1C882C3F6
     ) 
 
-    public class ICoreWebView2FindOptions: WindowsFoundation.IInspectable {
+    public class ICoreWebView2FindOptions: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FindOptions }
 
         public func get_FindTerm() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FindOptions.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FindTerm(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -9477,7 +9595,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Frame
 
-public final class CoreWebView2Frame : WinRTClass {
+public final class CoreWebView2Frame : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Frame
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -9690,7 +9808,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x33DBC9C9, Data2: 0xA103, Data3: 0x56E3, Data4: ( 0xB7,0x22,0x36,0x38,0x14,0x20,0x03,0x20 ) // 33DBC9C9-A103-56E3-B722-363814200320
     ) 
 
-    public class ICoreWebView2Frame2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame2 }
 
         public func add_NavigationStarting(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Frame?, WebView2Core.CoreWebView2NavigationStartingEventArgs?>?) throws -> EventRegistrationToken {
@@ -9803,7 +9921,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6545DAC4, Data2: 0x1666, Data3: 0x50A5, Data4: ( 0xBB,0xE8,0xEC,0x04,0x84,0x2A,0x46,0x6F ) // 6545DAC4-1666-50A5-BBE8-EC04842A466F
     ) 
 
-    public class ICoreWebView2Frame3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame3 }
 
         public func add_PermissionRequested(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Frame?, WebView2Core.CoreWebView2PermissionRequestedEventArgs?>?) throws -> EventRegistrationToken {
@@ -9828,7 +9946,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD46CD758, Data2: 0x64B9, Data3: 0x543E, Data4: ( 0xA7,0xB8,0xCA,0xC9,0xB4,0xC0,0x59,0xA7 ) // D46CD758-64B9-543E-A7B8-CAC9B4C059A7
     ) 
 
-    public class ICoreWebView2Frame4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame4 }
 
         public func PostSharedBufferToScript(_ sharedBuffer: WebView2Core.CoreWebView2SharedBuffer?, _ access: WebView2Core.CoreWebView2SharedBufferAccess, _ additionalDataAsJson: String) throws {
@@ -9844,7 +9962,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x27C4803D, Data2: 0x9A7F, Data3: 0x599A, Data4: ( 0xBF,0x72,0x07,0xE8,0xDC,0x96,0x4A,0x5B ) // 27C4803D-9A7F-599A-BF72-07E8DC964A5B
     ) 
 
-    public class ICoreWebView2Frame5: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame5: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame5 }
 
         public func get_FrameId() throws -> UInt32 {
@@ -9861,7 +9979,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xBA197DAD, Data2: 0xD2F4, Data3: 0x5127, Data4: ( 0x80,0xB8,0xFA,0xAB,0x02,0xEC,0x21,0x1E ) // BA197DAD-D2F4-5127-80B8-FAAB02EC211E
     ) 
 
-    public class ICoreWebView2Frame6: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame6: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame6 }
 
         public func add_ScreenCaptureStarting(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Frame?, WebView2Core.CoreWebView2ScreenCaptureStartingEventArgs?>?) throws -> EventRegistrationToken {
@@ -9886,7 +10004,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x37B88DD4, Data2: 0x5973, Data3: 0x51AD, Data4: ( 0x98,0xC5,0x68,0x32,0xC5,0x49,0x9D,0xC0 ) // 37B88DD4-5973-51AD-98C5-6832C5499DC0
     ) 
 
-    public class ICoreWebView2Frame7: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame7: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame7 }
 
         public func add_FrameCreated(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Frame?, WebView2Core.CoreWebView2FrameCreatedEventArgs?>?) throws -> EventRegistrationToken {
@@ -9911,15 +10029,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x02FFCBF9, Data2: 0x19E7, Data3: 0x5BB8, Data4: ( 0x82,0x73,0x34,0x64,0x20,0xFB,0x15,0x03 ) // 02FFCBF9-19E7-5BB8-8273-346420FB1503
     ) 
 
-    public class ICoreWebView2Frame: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Frame: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame }
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Frame.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -9975,7 +10095,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2FrameCreatedEventArgs
 
-public final class CoreWebView2FrameCreatedEventArgs : WinRTClass {
+public final class CoreWebView2FrameCreatedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2FrameCreatedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameCreatedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -10028,7 +10148,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x527B01B8, Data2: 0xFC6D, Data3: 0x5543, Data4: ( 0x8D,0xCE,0x96,0xCD,0xFD,0xB3,0x2C,0x81 ) // 527B01B8-FC6D-5543-8DCE-96CDFDB32C81
     ) 
 
-    public class ICoreWebView2FrameCreatedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2FrameCreatedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameCreatedEventArgs }
 
         public func get_Frame() throws -> WebView2Core.CoreWebView2Frame? {
@@ -10045,7 +10165,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2FrameInfo
 
-public final class CoreWebView2FrameInfo : WinRTClass {
+public final class CoreWebView2FrameInfo : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2FrameInfo
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameInfo
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -10116,7 +10236,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x7F0770C6, Data2: 0x0D5E, Data3: 0x529B, Data4: ( 0xB0,0x0C,0xF1,0x56,0x56,0xF6,0x05,0xC4 ) // 7F0770C6-0D5E-529B-B00C-F15656F605C4
     ) 
 
-    public class ICoreWebView2FrameInfo2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2FrameInfo2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameInfo2 }
 
         public func get_ParentFrameInfo() throws -> WebView2Core.CoreWebView2FrameInfo? {
@@ -10150,24 +10270,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF9B82E06, Data2: 0x73F3, Data3: 0x513B, Data4: ( 0xBC,0x2C,0x44,0x5D,0xDE,0xDB,0xA9,0x76 ) // F9B82E06-73F3-513B-BC2C-445DDEDBA976
     ) 
 
-    public class ICoreWebView2FrameInfo: WindowsFoundation.IInspectable {
+    public class ICoreWebView2FrameInfo: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameInfo }
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameInfo.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Source() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2FrameInfo.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Source(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -10176,7 +10300,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2HttpHeadersCollectionIterator
 
-public final class CoreWebView2HttpHeadersCollectionIterator : WinRTClass, IIterator {
+public final class CoreWebView2HttpHeadersCollectionIterator : WinRTClass, @unchecked Sendable, IIterator {
     public typealias T = WindowsFoundation.AnyIKeyValuePair<String, String>?
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2HttpHeadersCollectionIterator
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpHeadersCollectionIterator
@@ -10247,7 +10371,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xADF264EE, Data2: 0xD980, Data3: 0x5F48, Data4: ( 0xA6,0x0E,0x87,0x05,0xDE,0x04,0x66,0x08 ) // ADF264EE-D980-5F48-A60E-8705DE046608
     ) 
 
-    public class ICoreWebView2HttpHeadersCollectionIterator: WindowsFoundation.IInspectable {
+    public class ICoreWebView2HttpHeadersCollectionIterator: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpHeadersCollectionIterator }
 
     }
@@ -10255,7 +10379,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2HttpRequestHeaders
 
-public final class CoreWebView2HttpRequestHeaders : WinRTClass, IIterable {
+public final class CoreWebView2HttpRequestHeaders : WinRTClass, @unchecked Sendable, IIterable {
     public typealias T = WindowsFoundation.AnyIKeyValuePair<String, String>?
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2HttpRequestHeaders
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpRequestHeaders
@@ -10334,16 +10458,18 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xDC2226C7, Data2: 0x3515, Data3: 0x55BB, Data4: ( 0xBC,0xB2,0x57,0xB7,0x8F,0x86,0xB9,0x1D ) // DC2226C7-3515-55BB-BCB2-57B78F86B91D
     ) 
 
-    public class ICoreWebView2HttpRequestHeaders: WindowsFoundation.IInspectable {
+    public class ICoreWebView2HttpRequestHeaders: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpRequestHeaders }
 
         public func GetHeader(_ name: String) throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             let _name = try! HString(name)
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpRequestHeaders.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.GetHeader(pThis, _name.get(), &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -10386,7 +10512,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2HttpResponseHeaders
 
-public final class CoreWebView2HttpResponseHeaders : WinRTClass, IIterable {
+public final class CoreWebView2HttpResponseHeaders : WinRTClass, @unchecked Sendable, IIterable {
     public typealias T = WindowsFoundation.AnyIKeyValuePair<String, String>?
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2HttpResponseHeaders
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpResponseHeaders
@@ -10461,7 +10587,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF3D383E9, Data2: 0x747F, Data3: 0x5574, Data4: ( 0x86,0x62,0x9A,0x6B,0x92,0x0C,0xEC,0xD4 ) // F3D383E9-747F-5574-8662-9A6B920CECD4
     ) 
 
-    public class ICoreWebView2HttpResponseHeaders: WindowsFoundation.IInspectable {
+    public class ICoreWebView2HttpResponseHeaders: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpResponseHeaders }
 
         public func AppendHeader(_ name: String, _ value: String) throws {
@@ -10483,11 +10609,13 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func GetHeader(_ name: String) throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             let _name = try! HString(name)
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2HttpResponseHeaders.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.GetHeader(pThis, _name.get(), &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -10506,7 +10634,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2LaunchingExternalUriSchemeEventArgs
 
-public final class CoreWebView2LaunchingExternalUriSchemeEventArgs : WinRTClass {
+public final class CoreWebView2LaunchingExternalUriSchemeEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2LaunchingExternalUriSchemeEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2LaunchingExternalUriSchemeEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -10576,24 +10704,28 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6AB44F8D, Data2: 0xEC6A, Data3: 0x56A1, Data4: ( 0xAE,0x3C,0x9C,0x55,0xDF,0xF6,0xCB,0xC6 ) // 6AB44F8D-EC6A-56A1-AE3C-9C55DFF6CBC6
     ) 
 
-    public class ICoreWebView2LaunchingExternalUriSchemeEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2LaunchingExternalUriSchemeEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2LaunchingExternalUriSchemeEventArgs }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2LaunchingExternalUriSchemeEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_InitiatingOrigin() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2LaunchingExternalUriSchemeEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_InitiatingOrigin(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -10633,7 +10765,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2MoveFocusRequestedEventArgs
 
-public final class CoreWebView2MoveFocusRequestedEventArgs : WinRTClass {
+public final class CoreWebView2MoveFocusRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2MoveFocusRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2MoveFocusRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -10691,7 +10823,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2E29103B, Data2: 0xECDD, Data3: 0x5C1D, Data4: ( 0xB2,0x88,0x3F,0x06,0x6D,0x60,0x89,0x19 ) // 2E29103B-ECDD-5C1D-B288-3F066D608919
     ) 
 
-    public class ICoreWebView2MoveFocusRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2MoveFocusRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2MoveFocusRequestedEventArgs }
 
         public func get_Reason() throws -> WebView2Core.CoreWebView2MoveFocusReason {
@@ -10721,7 +10853,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2NavigationCompletedEventArgs
 
-public final class CoreWebView2NavigationCompletedEventArgs : WinRTClass {
+public final class CoreWebView2NavigationCompletedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2NavigationCompletedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationCompletedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -10788,7 +10920,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6E4D3C33, Data2: 0xA6E2, Data3: 0x5896, Data4: ( 0x90,0xC5,0x68,0xB4,0xB5,0xE5,0x5B,0x40 ) // 6E4D3C33-A6E2-5896-90C5-68B4B5E55B40
     ) 
 
-    public class ICoreWebView2NavigationCompletedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NavigationCompletedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationCompletedEventArgs2 }
 
         public func get_HttpStatusCode() throws -> Int32 {
@@ -10805,7 +10937,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4865E238, Data2: 0x036A, Data3: 0x5664, Data4: ( 0x95,0xA3,0x44,0x7E,0xC4,0x4C,0xF4,0x98 ) // 4865E238-036A-5664-95A3-447EC44CF498
     ) 
 
-    public class ICoreWebView2NavigationCompletedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NavigationCompletedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationCompletedEventArgs }
 
         public func get_IsSuccess() throws -> Bool {
@@ -10837,7 +10969,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2NavigationStartingEventArgs
 
-public final class CoreWebView2NavigationStartingEventArgs : WinRTClass {
+public final class CoreWebView2NavigationStartingEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2NavigationStartingEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationStartingEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -10924,15 +11056,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD7A3824E, Data2: 0x7654, Data3: 0x5C4B, Data4: ( 0xB0,0x69,0xE6,0x50,0x16,0x34,0xD8,0x4C ) // D7A3824E-7654-5C4B-B069-E6501634D84C
     ) 
 
-    public class ICoreWebView2NavigationStartingEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NavigationStartingEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationStartingEventArgs2 }
 
         public func get_AdditionalAllowedFrameAncestors() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationStartingEventArgs2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_AdditionalAllowedFrameAncestors(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -10949,7 +11083,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x17DB72F6, Data2: 0xE995, Data3: 0x59F6, Data4: ( 0x91,0xBA,0x44,0x11,0xE7,0x55,0xF3,0xAB ) // 17DB72F6-E995-59F6-91BA-4411E755F3AB
     ) 
 
-    public class ICoreWebView2NavigationStartingEventArgs3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NavigationStartingEventArgs3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationStartingEventArgs3 }
 
         public func get_NavigationKind() throws -> WebView2Core.CoreWebView2NavigationKind {
@@ -10966,15 +11100,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x548D23D3, Data2: 0xFEA3, Data3: 0x5616, Data4: ( 0xBD,0x05,0xAE,0x08,0x06,0x6C,0x86,0xD3 ) // 548D23D3-FEA3-5616-BD05-AE08066C86D3
     ) 
 
-    public class ICoreWebView2NavigationStartingEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NavigationStartingEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationStartingEventArgs }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NavigationStartingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11030,7 +11166,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2NewWindowRequestedEventArgs
 
-public final class CoreWebView2NewWindowRequestedEventArgs : WinRTClass {
+public final class CoreWebView2NewWindowRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2NewWindowRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NewWindowRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -11117,15 +11253,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xF4806259, Data2: 0xE63A, Data3: 0x5C0B, Data4: ( 0xA0,0x2C,0x5F,0x10,0xE1,0x10,0x94,0xF4 ) // F4806259-E63A-5C0B-A02C-5F10E11094F4
     ) 
 
-    public class ICoreWebView2NewWindowRequestedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NewWindowRequestedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NewWindowRequestedEventArgs2 }
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NewWindowRequestedEventArgs2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11135,7 +11273,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x1F0F7826, Data2: 0x8D70, Data3: 0x5720, Data4: ( 0xBB,0x8B,0xD8,0x7F,0x63,0xCB,0xFB,0x9C ) // 1F0F7826-8D70-5720-BB8B-D87F63CBFB9C
     ) 
 
-    public class ICoreWebView2NewWindowRequestedEventArgs3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NewWindowRequestedEventArgs3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NewWindowRequestedEventArgs3 }
 
         public func get_OriginalSourceFrameInfo() throws -> WebView2Core.CoreWebView2FrameInfo? {
@@ -11153,15 +11291,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xE6E013BA, Data2: 0xAEC8, Data3: 0x532E, Data4: ( 0x9A,0xC9,0x15,0x90,0xAF,0x7B,0x25,0xEC ) // E6E013BA-AEC8-532E-9AC9-1590AF7B25EC
     ) 
 
-    public class ICoreWebView2NewWindowRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NewWindowRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NewWindowRequestedEventArgs }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NewWindowRequestedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11225,7 +11365,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2NonClientRegionChangedEventArgs
 
-public final class CoreWebView2NonClientRegionChangedEventArgs : WinRTClass {
+public final class CoreWebView2NonClientRegionChangedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2NonClientRegionChangedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NonClientRegionChangedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -11278,7 +11418,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4F583622, Data2: 0xCD0F, Data3: 0x55D6, Data4: ( 0xBE,0x7E,0x8A,0x8F,0x99,0xA2,0x0E,0x62 ) // 4F583622-CD0F-55D6-BE7E-8A8F99A20E62
     ) 
 
-    public class ICoreWebView2NonClientRegionChangedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NonClientRegionChangedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NonClientRegionChangedEventArgs }
 
         public func get_RegionKind() throws -> WebView2Core.CoreWebView2NonClientRegionKind {
@@ -11294,7 +11434,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Notification
 
-public final class CoreWebView2Notification : WinRTClass {
+public final class CoreWebView2Notification : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Notification
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -11421,7 +11561,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA2C84873, Data2: 0xF40E, Data3: 0x5ADE, Data4: ( 0xA7,0xDB,0xE4,0x78,0x23,0x3C,0x58,0x97 ) // A2C84873-F40E-5ADE-A7DB-E478233C5897
     ) 
 
-    public class ICoreWebView2Notification_Manual2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Notification_Manual2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification__Manual2 }
 
         public func get_VibrationPattern() throws -> WindowsFoundation.AnyIVectorView<UInt64>? {
@@ -11439,15 +11579,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2516351D, Data2: 0x6CCD, Data3: 0x5484, Data4: ( 0xBF,0xF3,0x75,0xF4,0xDD,0x47,0x49,0xE5 ) // 2516351D-6CCD-5484-BFF3-75F4DD4749E5
     ) 
 
-    public class ICoreWebView2Notification: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Notification: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification }
 
         public func get_Body() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Body(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11461,55 +11603,67 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Language() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Language(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Tag() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Tag(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_IconUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_IconUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Title() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Title(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_BadgeUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_BadgeUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_BodyImageUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Notification.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_BodyImageUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11584,7 +11738,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2NotificationReceivedEventArgs
 
-public final class CoreWebView2NotificationReceivedEventArgs : WinRTClass {
+public final class CoreWebView2NotificationReceivedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2NotificationReceivedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NotificationReceivedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -11650,15 +11804,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x9416A036, Data2: 0x5E06, Data3: 0x57CB, Data4: ( 0x8B,0xBB,0x7F,0x6E,0xA1,0xDC,0x9A,0x3D ) // 9416A036-5E06-57CB-8BBB-7F6EA1DC9A3D
     ) 
 
-    public class ICoreWebView2NotificationReceivedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2NotificationReceivedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NotificationReceivedEventArgs }
 
         public func get_SenderOrigin() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2NotificationReceivedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_SenderOrigin(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11699,7 +11855,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2PermissionRequestedEventArgs
 
-public final class CoreWebView2PermissionRequestedEventArgs : WinRTClass {
+public final class CoreWebView2PermissionRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2PermissionRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -11783,7 +11939,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA6652FBA, Data2: 0xEBE5, Data3: 0x5891, Data4: ( 0xAD,0xDC,0xCB,0x37,0xDA,0x8F,0x7E,0x66 ) // A6652FBA-EBE5-5891-ADDC-CB37DA8F7E66
     ) 
 
-    public class ICoreWebView2PermissionRequestedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PermissionRequestedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionRequestedEventArgs2 }
 
         public func get_Handled() throws -> Bool {
@@ -11806,7 +11962,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x200E8BCC, Data2: 0xBC11, Data3: 0x5BEB, Data4: ( 0xAA,0x7A,0x79,0xD4,0xC9,0x5D,0x73,0xAA ) // 200E8BCC-BC11-5BEB-AA7A-79D4C95D73AA
     ) 
 
-    public class ICoreWebView2PermissionRequestedEventArgs3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PermissionRequestedEventArgs3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionRequestedEventArgs3 }
 
         public func get_SavesInProfile() throws -> Bool {
@@ -11829,15 +11985,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x118BDD9B, Data2: 0xCEF1, Data3: 0x5910, Data4: ( 0x92,0x9E,0xC1,0xA3,0x21,0x32,0x82,0x39 ) // 118BDD9B-CEF1-5910-929E-C1A321328239
     ) 
 
-    public class ICoreWebView2PermissionRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PermissionRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionRequestedEventArgs }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionRequestedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11885,7 +12043,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2PermissionSetting
 
-public final class CoreWebView2PermissionSetting : WinRTClass {
+public final class CoreWebView2PermissionSetting : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2PermissionSetting
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionSetting
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -11946,7 +12104,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xB4158D0B, Data2: 0x8EF8, Data3: 0x575F, Data4: ( 0x8E,0x99,0x5F,0xE0,0x2E,0x8B,0x57,0x9E ) // B4158D0B-8EF8-575F-8E99-5FE02E8B579E
     ) 
 
-    public class ICoreWebView2PermissionSetting: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PermissionSetting: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionSetting }
 
         public func get_PermissionKind() throws -> WebView2Core.CoreWebView2PermissionKind {
@@ -11959,10 +12117,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_PermissionOrigin() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PermissionSetting.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_PermissionOrigin(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -11979,7 +12139,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2PointerInfo
 
-public final class CoreWebView2PointerInfo : WinRTClass {
+public final class CoreWebView2PointerInfo : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2PointerInfo
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PointerInfo
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -12168,7 +12328,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC3860E0D, Data2: 0xC018, Data3: 0x5A84, Data4: ( 0xBC,0x06,0x9F,0x8F,0x7B,0x27,0x5D,0xFF ) // C3860E0D-C018-5A84-BC06-9F8F7B275DFF
     ) 
 
-    public class ICoreWebView2PointerInfo: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PointerInfo: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PointerInfo }
 
         public func get_PointerKind() throws -> UInt32 {
@@ -12568,7 +12728,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2PrintSettings
 
-public final class CoreWebView2PrintSettings : WinRTClass {
+public final class CoreWebView2PrintSettings : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2PrintSettings
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -12724,15 +12884,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD2A97895, Data2: 0xCA6E, Data3: 0x57FC, Data4: ( 0x90,0x5D,0xC6,0xF7,0x7A,0x08,0x17,0x68 ) // D2A97895-CA6E-57FC-905D-C6F77A081768
     ) 
 
-    public class ICoreWebView2PrintSettings2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PrintSettings2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings2 }
 
         public func get_PageRanges() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_PageRanges(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -12829,10 +12991,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_PrinterName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_PrinterName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -12849,7 +13013,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x9C75C8C0, Data2: 0xEF3D, Data3: 0x58A8, Data4: ( 0x9A,0x8C,0x18,0xEE,0xD9,0xFD,0x0F,0x16 ) // 9C75C8C0-EF3D-58A8-9A8C-18EED9FD0F16
     ) 
 
-    public class ICoreWebView2PrintSettings: WindowsFoundation.IInspectable {
+    public class ICoreWebView2PrintSettings: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings }
 
         public func get_Orientation() throws -> WebView2Core.CoreWebView2PrintOrientation {
@@ -13008,10 +13172,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_HeaderTitle() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_HeaderTitle(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13024,10 +13190,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_FooterUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2PrintSettings.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FooterUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13043,7 +13211,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ProcessExtendedInfo
 
-public final class CoreWebView2ProcessExtendedInfo : WinRTClass {
+public final class CoreWebView2ProcessExtendedInfo : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ProcessExtendedInfo
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessExtendedInfo
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -13100,7 +13268,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x60E9238B, Data2: 0x621D, Data3: 0x57E8, Data4: ( 0xB6,0x70,0x74,0x38,0x2B,0x23,0x80,0xA7 ) // 60E9238B-621D-57E8-B670-74382B2380A7
     ) 
 
-    public class ICoreWebView2ProcessExtendedInfo: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ProcessExtendedInfo: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessExtendedInfo }
 
         public func get_ProcessInfo() throws -> WebView2Core.CoreWebView2ProcessInfo? {
@@ -13126,7 +13294,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ProcessFailedEventArgs
 
-public final class CoreWebView2ProcessFailedEventArgs : WinRTClass {
+public final class CoreWebView2ProcessFailedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ProcessFailedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessFailedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -13203,7 +13371,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC5D9C952, Data2: 0xB456, Data3: 0x5DC7, Data4: ( 0x9F,0x76,0xFD,0xE9,0x67,0x48,0x4A,0xF5 ) // C5D9C952-B456-5DC7-9F76-FDE967484AF5
     ) 
 
-    public class ICoreWebView2ProcessFailedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ProcessFailedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessFailedEventArgs2 }
 
         public func get_Reason() throws -> WebView2Core.CoreWebView2ProcessFailedReason {
@@ -13224,10 +13392,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ProcessDescription() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessFailedEventArgs2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ProcessDescription(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13246,15 +13416,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD129A419, Data2: 0xADAE, Data3: 0x5C3C, Data4: ( 0x8F,0xCE,0x55,0x92,0x99,0x4E,0x9C,0xD3 ) // D129A419-ADAE-5C3C-8FCE-5592994E9CD3
     ) 
 
-    public class ICoreWebView2ProcessFailedEventArgs3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ProcessFailedEventArgs3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessFailedEventArgs3 }
 
         public func get_FailureSourceModulePath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessFailedEventArgs3.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FailureSourceModulePath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13264,7 +13436,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x25A8F8C9, Data2: 0xD944, Data3: 0x539D, Data4: ( 0xAF,0xA3,0x24,0x17,0x2B,0x48,0xEF,0x47 ) // 25A8F8C9-D944-539D-AFA3-24172B48EF47
     ) 
 
-    public class ICoreWebView2ProcessFailedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ProcessFailedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessFailedEventArgs }
 
         public func get_ProcessFailedKind() throws -> WebView2Core.CoreWebView2ProcessFailedKind {
@@ -13280,7 +13452,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ProcessInfo
 
-public final class CoreWebView2ProcessInfo : WinRTClass {
+public final class CoreWebView2ProcessInfo : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ProcessInfo
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessInfo
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -13337,7 +13509,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xB6EC37E1, Data2: 0x23EB, Data3: 0x5924, Data4: ( 0xB3,0x46,0xE8,0x37,0x89,0x0A,0xA9,0xD5 ) // B6EC37E1-23EB-5924-B346-E837890AA9D5
     ) 
 
-    public class ICoreWebView2ProcessInfo: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ProcessInfo: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ProcessInfo }
 
         public func get_ProcessId() throws -> Int32 {
@@ -13361,7 +13533,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Profile
 
-public final class CoreWebView2Profile : WinRTClass {
+public final class CoreWebView2Profile : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Profile
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -13515,7 +13687,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xB42BFAB4, Data2: 0xC4BF, Data3: 0x5469, Data4: ( 0x89,0xAC,0xCA,0xDC,0x69,0xE3,0xB0,0xF5 ) // B42BFAB4-C4BF-5469-89AC-CADC69E3B0F5
     ) 
 
-    public class CoreWebView2Profile_Manual: WindowsFoundation.IInspectable {
+    public class CoreWebView2Profile_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CCoreWebView2Profile__Manual }
 
         public func ClearBrowsingDataAsync(_ dataKinds: WebView2Core.CoreWebView2BrowsingDataKinds, _ startTime: WindowsFoundation.DateTime, _ endTime: WindowsFoundation.DateTime) throws -> WindowsFoundation.AnyIAsyncAction? {
@@ -13542,7 +13714,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6E62815A, Data2: 0x6269, Data3: 0x5756, Data4: ( 0x92,0xC3,0xF0,0x8A,0xFE,0x17,0x64,0x9C ) // 6E62815A-6269-5756-92C3-F08AFE17649C
     ) 
 
-    public class CoreWebView2Profile_Manual2: WindowsFoundation.IInspectable {
+    public class CoreWebView2Profile_Manual2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CCoreWebView2Profile__Manual2 }
 
         public func GetNonDefaultPermissionSettingsAsync() throws -> WindowsFoundation.AnyIAsyncOperation<WindowsFoundation.AnyIVectorView<WebView2Core.CoreWebView2PermissionSetting?>?>? {
@@ -13560,7 +13732,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC6129971, Data2: 0x9ECC, Data3: 0x5634, Data4: ( 0x88,0x96,0x72,0x3C,0x1D,0xBA,0xCD,0x6F ) // C6129971-9ECC-5634-8896-723C1DBACD6F
     ) 
 
-    public class CoreWebView2Profile_Manual3: WindowsFoundation.IInspectable {
+    public class CoreWebView2Profile_Manual3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CCoreWebView2Profile__Manual3 }
 
         public func GetBrowserExtensionsAsync() throws -> WindowsFoundation.AnyIAsyncOperation<WindowsFoundation.AnyIVectorView<WebView2Core.CoreWebView2BrowserExtension?>?>? {
@@ -13578,7 +13750,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x93D21E18, Data2: 0x1B06, Data3: 0x59D0, Data4: ( 0x96,0x87,0x10,0xF4,0x84,0x4B,0x01,0x6D ) // 93D21E18-1B06-59D0-9687-10F4844B016D
     ) 
 
-    public class ICoreWebView2Profile2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile2 }
 
         public func ClearBrowsingDataAsync(_ dataKinds: WebView2Core.CoreWebView2BrowsingDataKinds) throws -> WindowsFoundation.AnyIAsyncAction? {
@@ -13596,7 +13768,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x507ED587, Data2: 0xC511, Data3: 0x5E47, Data4: ( 0xBE,0x5B,0xFC,0x9C,0xCD,0xF1,0x79,0xB6 ) // 507ED587-C511-5E47-BE5B-FC9CCDF179B6
     ) 
 
-    public class ICoreWebView2Profile3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile3 }
 
         public func get_PreferredTrackingPreventionLevel() throws -> WebView2Core.CoreWebView2TrackingPreventionLevel {
@@ -13619,7 +13791,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xEEAE109A, Data2: 0xF641, Data3: 0x5A5B, Data4: ( 0x94,0x2F,0x99,0x22,0x59,0x4F,0xFB,0x4D ) // EEAE109A-F641-5A5B-942F-9922594FFB4D
     ) 
 
-    public class ICoreWebView2Profile4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile4 }
 
         public func SetPermissionStateAsync(_ PermissionKind: WebView2Core.CoreWebView2PermissionKind, _ origin: String, _ State: WebView2Core.CoreWebView2PermissionState) throws -> WindowsFoundation.AnyIAsyncAction? {
@@ -13638,7 +13810,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC9AAC8F7, Data2: 0xE502, Data3: 0x5485, Data4: ( 0xB0,0x33,0x99,0xE4,0x94,0x0E,0xE0,0xF1 ) // C9AAC8F7-E502-5485-B033-99E4940EE0F1
     ) 
 
-    public class ICoreWebView2Profile5: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile5: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile5 }
 
         public func get_CookieManager() throws -> WebView2Core.CoreWebView2CookieManager? {
@@ -13656,7 +13828,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xC16A4665, Data2: 0x9D44, Data3: 0x5768, Data4: ( 0x94,0xA3,0x69,0xB3,0x97,0x6F,0xC3,0xD6 ) // C16A4665-9D44-5768-94A3-69B3976FC3D6
     ) 
 
-    public class ICoreWebView2Profile6: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile6: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile6 }
 
         public func get_IsPasswordAutosaveEnabled() throws -> Bool {
@@ -13693,7 +13865,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x5F665761, Data2: 0x5C12, Data3: 0x5F39, Data4: ( 0xB9,0xFE,0x60,0x7E,0x6E,0x94,0xAD,0xD1 ) // 5F665761-5C12-5F39-B9FE-607E6E94ADD1
     ) 
 
-    public class ICoreWebView2Profile7: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile7: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile7 }
 
         public func AddBrowserExtensionAsync(_ extensionFolderPath: String) throws -> WindowsFoundation.AnyIAsyncOperation<WebView2Core.CoreWebView2BrowserExtension?>? {
@@ -13712,7 +13884,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x9362D39C, Data2: 0xD521, Data3: 0x59E9, Data4: ( 0x88,0xFD,0x7C,0x5A,0xA1,0x16,0x7D,0xA6 ) // 9362D39C-D521-59E9-88FD-7C5AA1167DA6
     ) 
 
-    public class ICoreWebView2Profile8: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile8: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile8 }
 
         public func add_Deleted(_ handler: TypedEventHandler<WebView2Core.CoreWebView2Profile?, Any?>?) throws -> EventRegistrationToken {
@@ -13743,15 +13915,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD4BDD25C, Data2: 0xA2DB, Data3: 0x5C03, Data4: ( 0x96,0x59,0xAB,0xDE,0xB9,0x79,0x36,0x21 ) // D4BDD25C-A2DB-5C03-9659-ABDEB9793621
     ) 
 
-    public class ICoreWebView2Profile: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Profile: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile }
 
         public func get_ProfileName() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ProfileName(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13765,19 +13939,23 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ProfilePath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ProfilePath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_DefaultDownloadFolderPath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Profile.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DefaultDownloadFolderPath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13807,7 +13985,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2SaveAsUIShowingEventArgs
 
-public final class CoreWebView2SaveAsUIShowingEventArgs : WinRTClass {
+public final class CoreWebView2SaveAsUIShowingEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2SaveAsUIShowingEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveAsUIShowingEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -13889,15 +14067,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xCC39A250, Data2: 0x2B4C, Data3: 0x5608, Data4: ( 0x90,0x97,0xC5,0x9B,0x8A,0x82,0x31,0xB9 ) // CC39A250-2B4C-5608-9097-C59B8A8231B9
     ) 
 
-    public class ICoreWebView2SaveAsUIShowingEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2SaveAsUIShowingEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveAsUIShowingEventArgs }
 
         public func get_ContentMimeType() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveAsUIShowingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ContentMimeType(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13931,10 +14111,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_SaveAsFilePath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveAsUIShowingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_SaveAsFilePath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -13987,7 +14169,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2SaveFileSecurityCheckStartingEventArgs
 
-public final class CoreWebView2SaveFileSecurityCheckStartingEventArgs : WinRTClass {
+public final class CoreWebView2SaveFileSecurityCheckStartingEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2SaveFileSecurityCheckStartingEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveFileSecurityCheckStartingEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -14062,7 +14244,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x6F6B50FF, Data2: 0x3EAE, Data3: 0x5C4C, Data4: ( 0xA2,0x9F,0x6F,0xCE,0x82,0x2A,0x04,0xE0 ) // 6F6B50FF-3EAE-5C4C-A29F-6FCE822A04E0
     ) 
 
-    public class ICoreWebView2SaveFileSecurityCheckStartingEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2SaveFileSecurityCheckStartingEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveFileSecurityCheckStartingEventArgs }
 
         public func get_CancelSave() throws -> Bool {
@@ -14081,28 +14263,34 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_DocumentOriginUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveFileSecurityCheckStartingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DocumentOriginUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_FileExtension() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveFileSecurityCheckStartingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FileExtension(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_FilePath() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SaveFileSecurityCheckStartingEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_FilePath(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -14134,7 +14322,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ScreenCaptureStartingEventArgs
 
-public final class CoreWebView2ScreenCaptureStartingEventArgs : WinRTClass {
+public final class CoreWebView2ScreenCaptureStartingEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ScreenCaptureStartingEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScreenCaptureStartingEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -14201,7 +14389,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x35F0E2BB, Data2: 0x94B0, Data3: 0x5BE7, Data4: ( 0xB6,0x33,0xF8,0x72,0x44,0xE3,0x8B,0xFE ) // 35F0E2BB-94B0-5BE7-B633-F87244E38BFE
     ) 
 
-    public class ICoreWebView2ScreenCaptureStartingEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ScreenCaptureStartingEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScreenCaptureStartingEventArgs }
 
         public func get_Cancel() throws -> Bool {
@@ -14255,7 +14443,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ScriptDialogOpeningEventArgs
 
-public final class CoreWebView2ScriptDialogOpeningEventArgs : WinRTClass {
+public final class CoreWebView2ScriptDialogOpeningEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ScriptDialogOpeningEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptDialogOpeningEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -14333,15 +14521,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xA4315212, Data2: 0xC7EB, Data3: 0x568A, Data4: ( 0x86,0xE4,0xC6,0x1E,0x31,0xBA,0x6C,0xDA ) // A4315212-C7EB-568A-86E4-C61E31BA6CDA
     ) 
 
-    public class ICoreWebView2ScriptDialogOpeningEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ScriptDialogOpeningEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptDialogOpeningEventArgs }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptDialogOpeningEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -14355,28 +14545,34 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Message() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptDialogOpeningEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Message(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_DefaultText() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptDialogOpeningEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_DefaultText(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_ResultText() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptDialogOpeningEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ResultText(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -14407,7 +14603,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ScriptException
 
-public final class CoreWebView2ScriptException : WinRTClass {
+public final class CoreWebView2ScriptException : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ScriptException
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptException
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -14476,7 +14672,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x09BC3CE3, Data2: 0x3978, Data3: 0x50A5, Data4: ( 0x86,0xAE,0x5C,0x59,0x6D,0x37,0x1C,0x4E ) // 09BC3CE3-3978-50A5-86AE-5C596D371C4E
     ) 
 
-    public class ICoreWebView2ScriptException: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ScriptException: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptException }
 
         public func get_LineNumber() throws -> UInt32 {
@@ -14497,28 +14693,34 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Name() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptException.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Name(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_Message() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptException.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Message(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_ToJson() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ScriptException.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ToJson(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -14527,7 +14729,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2ServerCertificateErrorDetectedEventArgs
 
-public final class CoreWebView2ServerCertificateErrorDetectedEventArgs : WinRTClass {
+public final class CoreWebView2ServerCertificateErrorDetectedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2ServerCertificateErrorDetectedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ServerCertificateErrorDetectedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -14597,7 +14799,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x90FDC703, Data2: 0x5A9E, Data3: 0x56F6, Data4: ( 0xA4,0x22,0x7C,0x11,0x4C,0x73,0x64,0x20 ) // 90FDC703-5A9E-56F6-A422-7C114C736420
     ) 
 
-    public class ICoreWebView2ServerCertificateErrorDetectedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2ServerCertificateErrorDetectedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ServerCertificateErrorDetectedEventArgs }
 
         public func get_ErrorStatus() throws -> WebView2Core.CoreWebView2WebErrorStatus {
@@ -14610,10 +14812,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_RequestUri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2ServerCertificateErrorDetectedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_RequestUri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -14654,7 +14858,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2Settings
 
-public final class CoreWebView2Settings : WinRTClass {
+public final class CoreWebView2Settings : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2Settings
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -14816,15 +15020,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x377D3480, Data2: 0xFDB2, Data3: 0x56E7, Data4: ( 0xBA,0xDE,0x50,0x7D,0x35,0x28,0x87,0xE9 ) // 377D3480-FDB2-56E7-BADE-507D352887E9
     ) 
 
-    public class ICoreWebView2Settings2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings2 }
 
         public func get_UserAgent() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_UserAgent(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -14841,7 +15047,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x52200F01, Data2: 0x5309, Data3: 0x5B2E, Data4: ( 0xA0,0x3C,0x3D,0x26,0x77,0x59,0x19,0x40 ) // 52200F01-5309-5B2E-A03C-3D2677591940
     ) 
 
-    public class ICoreWebView2Settings3: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings3: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings3 }
 
         public func get_AreBrowserAcceleratorKeysEnabled() throws -> Bool {
@@ -14864,7 +15070,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xD6A955F0, Data2: 0xDAEF, Data3: 0x5A6A, Data4: ( 0xA6,0xF6,0xC7,0x2F,0x0E,0xDE,0x76,0x20 ) // D6A955F0-DAEF-5A6A-A6F6-C72F0EDE7620
     ) 
 
-    public class ICoreWebView2Settings4: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings4: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings4 }
 
         public func get_IsPasswordAutosaveEnabled() throws -> Bool {
@@ -14901,7 +15107,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xAFC42B23, Data2: 0x4839, Data3: 0x5D73, Data4: ( 0xAC,0xF7,0xE0,0x33,0x56,0x31,0xAB,0xF5 ) // AFC42B23-4839-5D73-ACF7-E0335631ABF5
     ) 
 
-    public class ICoreWebView2Settings5: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings5: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings5 }
 
         public func get_IsPinchZoomEnabled() throws -> Bool {
@@ -14924,7 +15130,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x3FE4AE85, Data2: 0x0540, Data3: 0x5BF1, Data4: ( 0xB4,0xD9,0x99,0xEC,0x57,0xAA,0x64,0xF5 ) // 3FE4AE85-0540-5BF1-B4D9-99EC57AA64F5
     ) 
 
-    public class ICoreWebView2Settings6: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings6: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings6 }
 
         public func get_IsSwipeNavigationEnabled() throws -> Bool {
@@ -14947,7 +15153,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x688027CD, Data2: 0x9F84, Data3: 0x59E8, Data4: ( 0x8D,0x5C,0x91,0x12,0x3D,0xF2,0x4B,0x92 ) // 688027CD-9F84-59E8-8D5C-91123DF24B92
     ) 
 
-    public class ICoreWebView2Settings7: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings7: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings7 }
 
         public func get_HiddenPdfToolbarItems() throws -> WebView2Core.CoreWebView2PdfToolbarItems {
@@ -14970,7 +15176,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x956F1A8F, Data2: 0x3198, Data3: 0x5577, Data4: ( 0xB2,0x50,0x7D,0x91,0xD1,0x7F,0x7E,0xED ) // 956F1A8F-3198-5577-B250-7D91D17F7EED
     ) 
 
-    public class ICoreWebView2Settings8: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings8: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings8 }
 
         public func get_IsReputationCheckingRequired() throws -> Bool {
@@ -14993,7 +15199,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x4C346681, Data2: 0x714D, Data3: 0x5A3D, Data4: ( 0x81,0x05,0x2A,0x7B,0x80,0xBE,0xEA,0xB5 ) // 4C346681-714D-5A3D-8105-2A7B80BEEAB5
     ) 
 
-    public class ICoreWebView2Settings9: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings9: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings9 }
 
         public func get_IsNonClientRegionSupportEnabled() throws -> Bool {
@@ -15016,7 +15222,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x0A538C87, Data2: 0xE000, Data3: 0x511C, Data4: ( 0x87,0xCA,0xDE,0xD3,0x41,0x3D,0x03,0xDA ) // 0A538C87-E000-511C-87CA-DED3413D03DA
     ) 
 
-    public class ICoreWebView2Settings_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings__Manual }
 
         public func get_HostObjectDispatchAdapter() throws -> WebView2Core.AnyICoreWebView2DispatchAdapter? {
@@ -15042,7 +15248,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x003B325E, Data2: 0x74CD, Data3: 0x52DD, Data4: ( 0x80,0x24,0xEB,0xB8,0xBE,0x38,0xE4,0x8E ) // 003B325E-74CD-52DD-8024-EBB8BE38E48E
     ) 
 
-    public class ICoreWebView2Settings: WindowsFoundation.IInspectable {
+    public class ICoreWebView2Settings: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2Settings }
 
         public func get_IsScriptEnabled() throws -> Bool {
@@ -15176,7 +15382,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2SharedBuffer
 
-public final class CoreWebView2SharedBuffer : WinRTClass, WindowsFoundation.IClosable {
+public final class CoreWebView2SharedBuffer : WinRTClass, @unchecked Sendable, WindowsFoundation.IClosable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2SharedBuffer
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SharedBuffer
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15248,7 +15454,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x1AA4E213, Data2: 0xACE3, Data3: 0x5F74, Data4: ( 0xA2,0xAE,0xC6,0x48,0x9C,0xEB,0x32,0x39 ) // 1AA4E213-ACE3-5F74-A2AE-C6489CEB3239
     ) 
 
-    public class ICoreWebView2SharedBuffer_Manual: WindowsFoundation.IInspectable {
+    public class ICoreWebView2SharedBuffer_Manual: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SharedBuffer__Manual }
 
         public func get_Buffer() throws -> WindowsFoundation.AnyIMemoryBufferReference? {
@@ -15266,7 +15472,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x2907CC84, Data2: 0xF843, Data3: 0x5959, Data4: ( 0x87,0x34,0xF8,0x71,0x76,0x6F,0x8F,0x13 ) // 2907CC84-F843-5959-8734-F871766F8F13
     ) 
 
-    public class ICoreWebView2SharedBuffer: WindowsFoundation.IInspectable {
+    public class ICoreWebView2SharedBuffer: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SharedBuffer }
 
         public func get_Size() throws -> UInt64 {
@@ -15291,7 +15497,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2SourceChangedEventArgs
 
-public final class CoreWebView2SourceChangedEventArgs : WinRTClass {
+public final class CoreWebView2SourceChangedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2SourceChangedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SourceChangedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15344,7 +15550,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xCA437B2C, Data2: 0x6A18, Data3: 0x5552, Data4: ( 0xB7,0x49,0xB1,0x98,0xF8,0xCC,0x34,0xD9 ) // CA437B2C-6A18-5552-B749-B198F8CC34D9
     ) 
 
-    public class ICoreWebView2SourceChangedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2SourceChangedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2SourceChangedEventArgs }
 
         public func get_IsNewDocument() throws -> Bool {
@@ -15360,7 +15566,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WebMessageReceivedEventArgs
 
-public final class CoreWebView2WebMessageReceivedEventArgs : WinRTClass {
+public final class CoreWebView2WebMessageReceivedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WebMessageReceivedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebMessageReceivedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15427,7 +15633,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x71DC5FA0, Data2: 0x08A0, Data3: 0x5DEA, Data4: ( 0x93,0x63,0x79,0x9D,0xF5,0x02,0x14,0x52 ) // 71DC5FA0-08A0-5DEA-9363-799DF5021452
     ) 
 
-    public class ICoreWebView2WebMessageReceivedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebMessageReceivedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebMessageReceivedEventArgs2 }
 
         public func get_AdditionalObjects() throws -> WindowsFoundation.AnyIVectorView<Any?>? {
@@ -15445,33 +15651,39 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xEB066159, Data2: 0xB725, Data3: 0x5D5B, Data4: ( 0xAD,0xC8,0xF5,0xD7,0xB9,0x29,0x03,0x04 ) // EB066159-B725-5D5B-ADC8-F5D7B9290304
     ) 
 
-    public class ICoreWebView2WebMessageReceivedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebMessageReceivedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebMessageReceivedEventArgs }
 
         public func get_Source() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebMessageReceivedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Source(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func get_WebMessageAsJson() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebMessageReceivedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_WebMessageAsJson(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
         public func TryGetWebMessageAsString() throws -> String {
             var result: HSTRING?
+            defer {
+                WindowsDeleteString(result)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebMessageReceivedEventArgs.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.TryGetWebMessageAsString(pThis, &result))
             }
-            defer { WindowsDeleteString(result) }
             return .init(from: result)
         }
 
@@ -15480,7 +15692,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WebResourceRequest
 
-public final class CoreWebView2WebResourceRequest : WinRTClass {
+public final class CoreWebView2WebResourceRequest : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WebResourceRequest
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequest
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15548,15 +15760,17 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x5C742259, Data2: 0x67D2, Data3: 0x5DF2, Data4: ( 0x83,0x82,0x0F,0x20,0x1B,0x4D,0x71,0x97 ) // 5C742259-67D2-5DF2-8382-0F201B4D7197
     ) 
 
-    public class ICoreWebView2WebResourceRequest: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebResourceRequest: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequest }
 
         public func get_Uri() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequest.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Uri(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -15569,10 +15783,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_Method() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequest.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_Method(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -15614,7 +15830,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WebResourceRequestedEventArgs
 
-public final class CoreWebView2WebResourceRequestedEventArgs : WinRTClass {
+public final class CoreWebView2WebResourceRequestedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WebResourceRequestedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequestedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15686,7 +15902,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x0BBE4B89, Data2: 0x88A9, Data3: 0x575A, Data4: ( 0xB0,0x9E,0x79,0x46,0xEE,0x41,0x5E,0x94 ) // 0BBE4B89-88A9-575A-B09E-7946EE415E94
     ) 
 
-    public class ICoreWebView2WebResourceRequestedEventArgs2: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebResourceRequestedEventArgs2: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequestedEventArgs2 }
 
         public func get_RequestedSourceKind() throws -> WebView2Core.CoreWebView2WebResourceRequestSourceKinds {
@@ -15703,7 +15919,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x577F1FC4, Data2: 0xC943, Data3: 0x54A9, Data4: ( 0x97,0x00,0xBD,0x46,0x9B,0x48,0xBD,0x41 ) // 577F1FC4-C943-54A9-9700-BD469B48BD41
     ) 
 
-    public class ICoreWebView2WebResourceRequestedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebResourceRequestedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceRequestedEventArgs }
 
         public func get_Request() throws -> WebView2Core.CoreWebView2WebResourceRequest? {
@@ -15752,7 +15968,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WebResourceResponse
 
-public final class CoreWebView2WebResourceResponse : WinRTClass {
+public final class CoreWebView2WebResourceResponse : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WebResourceResponse
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponse
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15820,7 +16036,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x14621923, Data2: 0xE485, Data3: 0x5F44, Data4: ( 0x8F,0x5D,0xBD,0x42,0x43,0xBC,0x39,0x8F ) // 14621923-E485-5F44-8F5D-BD4243BC398F
     ) 
 
-    public class ICoreWebView2WebResourceResponse: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebResourceResponse: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponse }
 
         public func get_Content() throws -> UWP.AnyIRandomAccessStream? {
@@ -15865,10 +16081,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ReasonPhrase() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponse.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ReasonPhrase(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -15884,7 +16102,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WebResourceResponseReceivedEventArgs
 
-public final class CoreWebView2WebResourceResponseReceivedEventArgs : WinRTClass {
+public final class CoreWebView2WebResourceResponseReceivedEventArgs : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WebResourceResponseReceivedEventArgs
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponseReceivedEventArgs
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -15941,7 +16159,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x12424671, Data2: 0x9711, Data3: 0x54F4, Data4: ( 0xBC,0xDF,0x5F,0x30,0x7A,0xDD,0x6E,0xC2 ) // 12424671-9711-54F4-BCDF-5F307ADD6EC2
     ) 
 
-    public class ICoreWebView2WebResourceResponseReceivedEventArgs: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebResourceResponseReceivedEventArgs: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponseReceivedEventArgs }
 
         public func get_Request() throws -> WebView2Core.CoreWebView2WebResourceRequest? {
@@ -15967,7 +16185,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WebResourceResponseView
 
-public final class CoreWebView2WebResourceResponseView : WinRTClass {
+public final class CoreWebView2WebResourceResponseView : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WebResourceResponseView
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponseView
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -16032,7 +16250,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0x33EE060B, Data2: 0xB578, Data3: 0x5698, Data4: ( 0xB5,0x41,0xFE,0xF8,0x7F,0xE7,0xFE,0x72 ) // 33EE060B-B578-5698-B541-FEF87FE7FE72
     ) 
 
-    public class ICoreWebView2WebResourceResponseView: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WebResourceResponseView: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponseView }
 
         public func get_Headers() throws -> WebView2Core.CoreWebView2HttpResponseHeaders? {
@@ -16054,10 +16272,12 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 
         public func get_ReasonPhrase() throws -> String {
             var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
             _ = try perform(as: __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WebResourceResponseView.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.get_ReasonPhrase(pThis, &value))
             }
-            defer { WindowsDeleteString(value) }
             return .init(from: value)
         }
 
@@ -16075,7 +16295,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
 }
 // MARK: - CoreWebView2WindowFeatures
 
-public final class CoreWebView2WindowFeatures : WinRTClass {
+public final class CoreWebView2WindowFeatures : WinRTClass, @unchecked Sendable {
     private typealias SwiftABI = __ABI_Microsoft_Web_WebView2_Core.ICoreWebView2WindowFeatures
     private typealias CABI = __x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WindowFeatures
     private lazy var _default: SwiftABI! = getInterfaceForCaching()
@@ -16164,7 +16384,7 @@ extension __ABI_Microsoft_Web_WebView2_Core {
         Data1: 0xEE8686D6, Data2: 0x056F, Data3: 0x5E06, Data4: ( 0x82,0x4F,0x4E,0x2A,0x24,0xC1,0xC1,0xD6 ) // EE8686D6-056F-5E06-824F-4E2A24C1C1D6
     ) 
 
-    public class ICoreWebView2WindowFeatures: WindowsFoundation.IInspectable {
+    public class ICoreWebView2WindowFeatures: WindowsFoundation.IInspectable, @unchecked Sendable {
         override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWeb_CWebView2_CCore_CICoreWebView2WindowFeatures }
 
         public func get_HasPosition() throws -> Bool {
