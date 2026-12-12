@@ -831,7 +831,7 @@ fileprivate class __x_ABI_C__FIIterable_1_IInspectableImpl : IIterable, AbiInter
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2BrowserExtension: WindowsFoundation.IID {
@@ -918,7 +918,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ClientCertificate: WindowsFoundation.IID {
@@ -1005,7 +1005,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ContextMenuItem: WindowsFoundation.IID {
@@ -1092,7 +1092,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2Cookie: WindowsFoundation.IID {
@@ -1179,7 +1179,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2CustomSchemeRegistration: WindowsFoundation.IID {
@@ -1266,7 +1266,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2FrameInfo: WindowsFoundation.IID {
@@ -1353,7 +1353,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2PermissionSetting: WindowsFoundation.IID {
@@ -1440,7 +1440,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessExtendedInfo: WindowsFoundation.IID {
@@ -1527,7 +1527,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessInfo: WindowsFoundation.IID {
@@ -1614,7 +1614,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1_HSTRING: WindowsFoundation.IID {
@@ -1701,7 +1701,7 @@ fileprivate class __x_ABI_C__FIIterable_1_HSTRINGImpl : IIterable, AbiInterfaceI
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1_UINT64: WindowsFoundation.IID {
@@ -1788,7 +1788,7 @@ fileprivate class __x_ABI_C__FIIterable_1_UINT64Impl : IIterable, AbiInterfaceIm
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_C__FIKeyValuePair_2_HSTRING_HSTRING: WindowsFoundation.IID {
@@ -1875,7 +1875,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_C__FIKeyValuePair_2_HSTRING_HS
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CWindows__CFoundation__CRect: WindowsFoundation.IID {
@@ -1962,7 +1962,7 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CWindows__CFoundation__CRectIm
         try! _default.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1_IInspectable: WindowsFoundation.IID {
@@ -2123,7 +2123,7 @@ fileprivate class __x_ABI_C__FIIterator_1_IInspectableImpl : IIterator, AbiInter
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2BrowserExtension: WindowsFoundation.IID {
@@ -2283,7 +2283,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ClientCertificate: WindowsFoundation.IID {
@@ -2443,7 +2443,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ContextMenuItem: WindowsFoundation.IID {
@@ -2603,7 +2603,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2Cookie: WindowsFoundation.IID {
@@ -2763,7 +2763,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2CustomSchemeRegistration: WindowsFoundation.IID {
@@ -2923,7 +2923,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2FrameInfo: WindowsFoundation.IID {
@@ -3083,7 +3083,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2PermissionSetting: WindowsFoundation.IID {
@@ -3243,7 +3243,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessExtendedInfo: WindowsFoundation.IID {
@@ -3403,7 +3403,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessInfo: WindowsFoundation.IID {
@@ -3563,7 +3563,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CMicrosoft__CWeb__CWebView2__C
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1_HSTRING: WindowsFoundation.IID {
@@ -3727,7 +3727,7 @@ fileprivate class __x_ABI_C__FIIterator_1_HSTRINGImpl : IIterator, AbiInterfaceI
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1_UINT64: WindowsFoundation.IID {
@@ -3876,7 +3876,7 @@ fileprivate class __x_ABI_C__FIIterator_1_UINT64Impl : IIterator, AbiInterfaceIm
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_C__FIKeyValuePair_2_HSTRING_HSTRING: WindowsFoundation.IID {
@@ -4037,7 +4037,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_C__FIKeyValuePair_2_HSTRING_HS
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIIterator_1___x_ABI_CWindows__CFoundation__CRect: WindowsFoundation.IID {
@@ -4191,7 +4191,7 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CWindows__CFoundation__CRectIm
         get { try! _default.get_HasCurrent() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIKeyValuePair_2_HSTRING_HSTRING: WindowsFoundation.IID {
@@ -4303,7 +4303,7 @@ fileprivate class __x_ABI_C__FIKeyValuePair_2_HSTRING_HSTRINGImpl : IKeyValuePai
         get { try! _default.get_Value() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1_IInspectable: WindowsFoundation.IID {
@@ -4499,7 +4499,7 @@ fileprivate class __x_ABI_C__FIVectorView_1_IInspectableImpl : IVectorView, AbiI
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2BrowserExtension: WindowsFoundation.IID {
@@ -4692,7 +4692,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ClientCertificate: WindowsFoundation.IID {
@@ -4885,7 +4885,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ContextMenuItem: WindowsFoundation.IID {
@@ -5078,7 +5078,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2Cookie: WindowsFoundation.IID {
@@ -5271,7 +5271,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2CustomSchemeRegistration: WindowsFoundation.IID {
@@ -5464,7 +5464,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2FrameInfo: WindowsFoundation.IID {
@@ -5657,7 +5657,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2PermissionSetting: WindowsFoundation.IID {
@@ -5850,7 +5850,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessExtendedInfo: WindowsFoundation.IID {
@@ -6043,7 +6043,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessInfo: WindowsFoundation.IID {
@@ -6236,7 +6236,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2_
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1_HSTRING: WindowsFoundation.IID {
@@ -6434,7 +6434,7 @@ fileprivate class __x_ABI_C__FIVectorView_1_HSTRINGImpl : IVectorView, AbiInterf
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1_UINT64: WindowsFoundation.IID {
@@ -6616,7 +6616,7 @@ fileprivate class __x_ABI_C__FIVectorView_1_UINT64Impl : IVectorView, AbiInterfa
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CWindows__CFoundation__CRect: WindowsFoundation.IID {
@@ -6803,7 +6803,7 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CFoundation__CRect
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVector_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ContextMenuItem: WindowsFoundation.IID {
@@ -7155,7 +7155,7 @@ fileprivate class __x_ABI_C__FIVector_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCo
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVector_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2CustomSchemeRegistration: WindowsFoundation.IID {
@@ -7507,7 +7507,7 @@ fileprivate class __x_ABI_C__FIVector_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCo
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIVector_1_HSTRING: WindowsFoundation.IID {
@@ -7867,7 +7867,7 @@ fileprivate class __x_ABI_C__FIVector_1_HSTRINGImpl : IVector, AbiInterfaceImpl,
         try! _IIterable.First()
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1_boolean: WindowsFoundation.IID {
@@ -8019,7 +8019,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1_booleanImpl : IAsyncOperation, A
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2BrowserExtension: WindowsFoundation.IID {
@@ -8172,7 +8172,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2CompositionController: WindowsFoundation.IID {
@@ -8325,7 +8325,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2Controller: WindowsFoundation.IID {
@@ -8478,7 +8478,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2Environment: WindowsFoundation.IID {
@@ -8631,7 +8631,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ExecuteScriptResult: WindowsFoundation.IID {
@@ -8784,7 +8784,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2PrintStatus: WindowsFoundation.IID {
@@ -8936,7 +8936,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2SaveAsUIResult: WindowsFoundation.IID {
@@ -9088,7 +9088,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWeb__CWebVi
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1_HSTRING: WindowsFoundation.IID {
@@ -9243,7 +9243,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1_HSTRINGImpl : IAsyncOperation, A
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2BrowserExtension: WindowsFoundation.IID {
@@ -9397,7 +9397,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_AB
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2Cookie: WindowsFoundation.IID {
@@ -9551,7 +9551,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_AB
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2PermissionSetting: WindowsFoundation.IID {
@@ -9705,7 +9705,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_AB
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2ProcessExtendedInfo: WindowsFoundation.IID {
@@ -9859,7 +9859,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_AB
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FIAsyncOperation_1___x_ABI_CWindows__CStorage__CStreams__CIRandomAccessStream: WindowsFoundation.IID {
@@ -10013,7 +10013,7 @@ fileprivate class __x_ABI_C__FIAsyncOperation_1___x_ABI_CWindows__CStorage__CStr
         get { try! _IAsyncInfo.get_Status() }
     }
 
-    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { _default.pUnk.queryInterface(iid) }
 }
 
 private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CWeb__CWebView2__CCore__CCoreWebView2_IInspectable: WindowsFoundation.IID {
