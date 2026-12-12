@@ -19,6 +19,11 @@ let package = Package(
                 .product(name: "CWinRT", package: "swift-cwinrt"),
                 .product(name: "WindowsFoundation", package: "swift-windowsfoundation"),
                 .product(name: "UWP", package: "swift-uwp"),
+            ],
+            resources: [
+                // One folder per architecture: both DLLs have the same name.
+                .copy("nuget/bin/x64"),
+                .copy("nuget/bin/arm64"),
             ]
         ),
     ]

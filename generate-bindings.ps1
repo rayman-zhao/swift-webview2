@@ -157,48 +157,27 @@ function Copy-PackageAssets {
         [string]$PackagesDir
     )
 
-    $Arch = "x64"
     $Projections = Get-Content -Path $PSScriptRoot\projections.json | ConvertFrom-Json
     $Package = $Projections.Package.Id
     $PackageVersion = $Projections.Package.Version
 
+    # WebView2 is consumed through its winmd alone: no header or import lib is needed. The DLLs ship for the WinUI
+    # WebView2 control, which finds them by file name next to the app; no code here loads them
     $ProjectName = $Projections.Project
-    $ProjectDir = Join-Path $PSScriptRoot "Sources\C$ProjectName\nuget"
+    $ProjectDir = Join-Path $PSScriptRoot "Sources\$ProjectName\nuget"
 
-    # copy dlls from runtimes\win-<arch>\native to vendor\bin
     $PackageDir = Join-Path $PackagesDir "$Package.$PackageVersion"
-    $PackagesRuntimeDir = Join-Path $PackageDir "runtimes\win-$Arch\native"
-    $PackagesBinaries = Get-ChildItem -Path $PackagesRuntimeDir -Filter *.dll -Recurse
 
-    $ProjectBinaryDir = Join-Path $ProjectDir "bin"
-    if (-not (Test-Path $ProjectBinaryDir)) {
-        New-Item -Path $ProjectBinaryDir -ItemType Directory -Force | Out-Null
-    }
+    # copy the loader and the Core DLL to nuget\bin\<arch>, for every architecture the app may run on
+    # (Package.swift copies these folders whole)
+    foreach ($BinaryArch in @("x64", "arm64")) {
+        $ProjectBinaryDir = Join-Path $ProjectDir "bin\$BinaryArch"
+        if (-not (Test-Path $ProjectBinaryDir)) {
+            New-Item -Path $ProjectBinaryDir -ItemType Directory -Force | Out-Null
+        }
 
-    $PackagesBinaries | ForEach-Object {
-        Copy-Item -Path $_.FullName -Destination $ProjectBinaryDir -Force
-    }
-
-    # copy headers from include to vendor\include
-    $ProjectHeadersDir = Join-Path $ProjectDir "include"
-    if (-not (Test-Path $ProjectHeadersDir)) {
-        New-Item -Path $ProjectHeadersDir -ItemType Directory -Force | Out-Null
-    }
-    $PackagesHeaderDir = Join-Path $PackageDir "include"
-    $PackagesHeaders = Get-ChildItem -Path $PackagesHeaderDir -Filter *.h -Recurse
-    $PackagesHeaders | ForEach-Object {
-        Copy-Item -Path $_.FullName -Destination $ProjectHeadersDir -Force
-    }
-
-    # Copy libs from lib\win-<arch> to vendor\lib
-    $ProjectLibsDir = Join-Path $ProjectDir "lib"
-    $PackagesLibsDir = Join-Path $PackageDir "lib\win10-x64"
-    $PackagesLibs = Get-ChildItem -Path $PackagesLibsDir -Filter *.lib -Recurse
-    if (-not (Test-Path $ProjectLibsDir)) {
-        New-Item -Path $ProjectLibsDir -ItemType Directory -Force | Out-Null
-    }
-    $PackagesLibs | ForEach-Object {
-        Copy-Item -Path $_.FullName -Destination $ProjectLibsDir -Force
+        Copy-Item -Path (Join-Path $PackageDir "runtimes\win-$BinaryArch\native\WebView2Loader.dll") -Destination $ProjectBinaryDir -Force -ErrorAction Stop
+        Copy-Item -Path (Join-Path $PackageDir "runtimes\win-$BinaryArch\native_uap\Microsoft.Web.WebView2.Core.dll") -Destination $ProjectBinaryDir -Force -ErrorAction Stop
     }
 }
 
